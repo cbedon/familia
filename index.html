@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Bedon · Tello | Private archive</title><style>*{box-sizing:border-box}body{margin:0;color:#303d36;background:radial-gradient(ellipse at center,#fcfaf3,#f4f0e6);font:16px/1.6 Georgia,serif;min-height:100vh}header,nav,footer,.bar,.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;padding:3vh 4vw 0}h1,h2,h3{font-weight:400;line-height:1.13;margin:.3em 0}h1{font-size:clamp(28px,3.4vw,56px)}h2{font-size:2.1em}h3{font-size:1.4em}i{color:#987852}small,label,button,input,select,.sans{font:13px/1.5 'Segoe UI',sans-serif;color:inherit}small{font-size:11px;letter-spacing:.13em;color:#736e5f}button,select,input,nav,footer{border-radius:30px;border:1px solid #ddd8cc;padding:9px 16px;background:#fffdf7;cursor:pointer}button:hover,select:hover{background:#eae6db}button.active{background:#35493f;color:white}nav,footer{position:fixed;bottom:22px;padding:5px;gap:0;box-shadow:0 4px 18px #54391812}nav{left:4vw}footer{right:4vw}nav button,footer button{border:none;background:none}main{margin:2vh auto 120px;width:92%;max-width:1160px}.bar{justify-content:center;margin:10px auto}.stage{height:61vh;overflow:hidden;touch-action:none;cursor:grab}.stage svg{width:100%;height:100%;display:block}svg g[onclick]{cursor:pointer}svg g[onclick]:hover path,svg g[onclick]:hover circle{stroke:#423928;stroke-width:2}svg text{fill:#28342e;pointer-events:none}.legend{text-align:center;font:13px 'Segoe UI';color:#706959}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 5px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:20px;margin:30px auto}.card{border-radius:6px;text-align:left;display:block;width:100%;margin:5px 0;padding:18px}.sheet{background:#eee6d6;padding:18px;height:160px;font:italic 17px/1.5 Georgia;overflow:hidden;display:block;margin-bottom:15px;white-space:pre-line}img{max-width:100%;max-height:68vh;object-fit:contain}.row{display:grid;grid-template-columns:1fr 3fr 1fr;gap:20px;padding:24px 0;border-top:1px solid #cec8bb}.year{font-size:clamp(28px,5vw,66px);color:#947958;line-height:1}.row p{max-width:50ch}dialog{color:inherit;background:#faf7ef;border:0;padding:30px;max-width:100vw;max-height:100dvh}dialog::backdrop{background:#1a231e55}#side{margin:0 0 0 auto;height:100dvh;width:min(450px,100vw)}.close{float:right}.seal{display:grid;place-items:center;border-radius:50%;height:76px;width:76px;font-size:28px;margin:24px 0}.flex button{padding:7px 11px}#viewer{width:100%;height:100%;background:#212622;color:#ece9dd}#viewer button{background:#414a42;color:white;border:0}#viewer small{color:#c9c2b6}.spread{display:grid;grid-template-columns:2fr 1fr;gap:4vw;margin:5vh auto;max-width:1400px}.folio{background:#f3eddd;color:#3b3c35;padding:6%;white-space:pre-wrap;font-size:1.35em;align-self:center;overflow-wrap:anywhere}article{max-width:640px;margin:auto;font-size:1.18em}aside{position:sticky;top:12px;float:left;display:grid;gap:10px}a{color:inherit}hr{border:none;border-top:1px solid #ddd6c8;margin:24px 0}blockquote{margin:1em 0;border-left:3px solid #baa986;padding-left:18px}input[type=search]{width:100%;margin:14px 0;cursor:text}
+@media(max-width:900px){aside{float:none;position:static;display:flex;flex-wrap:wrap}.spread{display:block}.row{grid-template-columns:1fr 3fr}.row>button{grid-column:2}.stage{height:48vh}nav,footer{bottom:10px}nav button,footer button{font-size:12px;padding:8px}footer{bottom:65px}main{margin-bottom:140px}header button{padding:7px}.legend{line-height:2}}
+svg g[onclick] text{pointer-events:auto} .row .sheet{height:105px;font-size:14px}.row .card{padding:10px}
+ .directory{max-width:860px;margin:auto;padding:110px 20px 130px}.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px}.entries button{text-align:left;font:inherit;white-space:normal}#side button:not(.close){white-space:normal;margin:4px}.directory input{width:100%;margin-bottom:20px}</style>
+<header><div><small>PRIVATE &nbsp; / &nbsp; FAMILY ARCHIVE</small><h1>Bedon <i>&</i> Tello</h1></div><div class="flex"><button id="language">Español</button><button onclick="searchPeople()">⌕ &nbsp; Search　⌘ K</button></div></header>
+<main></main><nav></nav><footer><button onclick="zoom(-1)">−</button><button id=percent onclick="reset()">100%</button><button onclick="zoom(1)">+</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()" title="Fullscreen">⛶</button></footer>
+<dialog id=side></dialog><dialog id=viewer></dialog>
+<script>const names={"1":"Cristhian Humberto Bedon Tello","2":"Jorge Humberto Bedon Capito","3":"Florcita Graciela Tello Tello","4":"Florencio Bedon Duchi","5":"Blanca Dora Capito Mera","6":"Angel Gilberto Tello Aguirre","7":"Emma Teresa Tello Brito","8":"Jeronimo Bedon","10":"Antonio Capito","11":"Victoria Mera","12":"Gregorio Tello","13":"Eloisa Aguirre","14":"Melquisidec Tello","15":"Delfina Brito","20":"Johany Bedon","23":"Kevin Alexander Bedon Tello","24":"Brian Brandon Bedon Tello","30":"Francisco Rodriguez","31":"Elisandra Leon","32":"Frankie Rodriguez","33":"Yashira Rodriguez","34":"Leslie Kelly Rodriguez","35":"Jaime Rodriguez","36":"Kyomy Leon","37":"Angie Pagan","38":"Andres Leon","39":"Sabath Rodriguez","40":"Antonia Santiago","41":"Aurelio Adalberto Tello","42":"Rafael Tello","43":"Visitacion Abigael Tello","44":"Angel Tello"},parents={"1":[2,3],"2":[4,5],"3":[6,7],"4":[8,null],"5":[10,11],"6":[12,13],"7":[14,15],"20":[30,31],"30":[39,40],"31":[38,37],"34":[30,null],"35":[30,null],"36":[null,31],"42":[14,15],"43":[14,15],"44":[14,15]};
+const $=s=>document.querySelector(s),main=$('main'),side=$('#side'),viewer=$('#viewer')
+let views;const palette=['#dec9a6','#b8cbb7','#b6ccdb','#e1bcb7']
+let view=0,depth=4,leads=true,z=1,x=0,y=0
+const btn=(label,fn,on=false,cls='')=>`<button class="${on?'active ':''}${cls}" onclick="${fn}">${label}</button>`
+const personBtn=i=>btn(names[i],'person('+i+')')
+const color=i=>i<2||i>15?'#dfd9c9':palette[i<4?(i-2)*2:Math.floor(i/2**(Math.floor(Math.log2(i))-2))-4]
+const closeBtn=btn('×','this.closest(\'dialog\').close()',false,'close')
+function go(i){view=i;z=1;x=y=0;side.close();render();scrollTo(0,0)}
+function render(){headerText();
+ $('nav').innerHTML=views.map((v,i)=>btn(v,'go('+i+')',i===view)).join('')
+ $('#percent').textContent=Math.round(z*100)+'%'
+ main.style.fontSize=(view===0||view===3?1:z)+'em'
+ main.innerHTML=view?directory():localize(tree())
+ let el=$('.stage')
+ if(el){
+ el.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1:-1,e)}
+ let drag
+ el.onpointerdown=e=>{drag=[e.clientX,e.clientY,x,y]}
+ el.onpointermove=e=>{if(!drag)return
+ let dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+ if(Math.abs(dx)+Math.abs(dy)>5){el.setPointerCapture(e.pointerId);x=drag[2]+dx;y=drag[3]+dy;transform(false)}}
+ el.onpointerup=el.onpointercancel=()=>drag=null
+ transform(false)
+ }}
+function transform(anim){let s=$('.stage svg');s.style.transition=anim?'transform .22s':'none';s.style.transform=`translate(${x}px,${y}px) scale(${z})`;$('#percent').textContent=Math.round(z*100)+'%'}
+function zoom(dir,e){
+ let stage=$('.stage'),old=z;z=Math.min(stage?view===3?90:8:2,Math.max(.65,z*1.3**dir))
+ if(!stage)return render()
+ let r=stage.getBoundingClientRect(),a=e?e.clientX-r.left-r.width/2:0,b=e?e.clientY-r.top-r.height/2:0
+ x=a+(x-a)*z/old;y=b+(y-b)*z/old
+ if(view===3)render();else transform(true)
+}
+function reset(){z=1;x=y=0;render()}
+let focusId=1
+function ancestor(slot){
+ if(slot===1)return focusId
+ return parents[ancestor(Math.floor(slot/2))]?.[slot%2]
+}
+function choose(id){focusId=+id;depth=focusId===1?4:3;leads=true;go(0)}
+function tree(){
+ let R=100+(depth-1)*140,svg='<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#fff" stroke-opacity=".35"/></pattern></defs>'
+ const point=(r,a)=>[-r*Math.cos(a),-r*Math.sin(a)]
+ for(let g=1;g<depth;g++)for(let j=0;j<2**g;j++){
+ let n=2**g,i=n+j,a=j*Math.PI/n,b=(j+1)*Math.PI/n,m=(a+b)/2,r=100+(g-1)*140,t=r+138
+ let d=`M${point(r,a)} A${r} ${r} 0 0 1 ${point(r,b)} L${point(t,b)} A${t} ${t} 0 0 0 ${point(t,a)}Z`
+ let id=ancestor(i),known=leads&&id,lines=known?names[id].split(' '):['＋',g===1||ancestor(Math.floor(i/2))===20?(j%2?'Mother':'Father'):'Open']
+ if(lines.length===3)lines=[lines[0],lines.slice(1).join(" ")];if(lines.length===4)lines=[lines.slice(0,2).join(' '),lines.slice(2).join(' ')]
+ let [u,v]=point(r+70,m),angle=g>2?(m*180/Math.PI-(m>Math.PI/2?180:0)):0
+ svg+=`<g onclick="${known?'person':'slot'}(${known?id:i})"><path d="${d}" fill="${color(i)}" fill-opacity="${known?.89:.23}" stroke="#fffdf6" stroke-width="3"/>${known?'<path d="'+d+'" fill="url(#hatch)" stroke="#786d5d" stroke-dasharray="3 5" stroke-width=".8"/>':''}<text transform="translate(${u} ${v}) rotate(${angle})" text-anchor="middle" font-size="${g===4?12:g===3?15:17}" opacity="${known?1:.63}">${lines.map((l,k)=>`<tspan x="0" y="${(k-(lines.length-1)/2)*(g===4?14:19)+5}">${l}</tspan>`).join('')}</text></g>`
+ }
+ return `<div class=bar><select aria-label="Generations" onchange="depth=+this.value;reset()">${[2,3,4,5].map(i=>`<option value="${i}" ${depth===i?'selected':''}>${i} generations</option>`).join('')}</select><select aria-label="Tree centre" onchange="choose(this.value)">${[...new Set([1,20,focusId])].map(k=>`<option value="${k}" ${focusId===k?'selected':''}>From ${names[k].split(' ')[0]}</option>`).join('')}</select>${btn(leads?'✓ Show leads':'Show leads','leads=!leads;render()',leads)}</div><div class=stage><svg viewBox="${-R-12} ${-R-12} ${2*R+24} ${R+75}">${svg}<g onclick="person(${focusId})"><path d="M-98 0A98 98 0 0 1 98 0Z" fill="#374e43"/><text text-anchor="middle" y="-44" style="fill:white;font-size:28px">${names[focusId][0]}B</text><text y="-18" text-anchor="middle" style="fill:white;font:11px sans-serif;letter-spacing:3px">ROOT</text><text y="35" font-size="23" text-anchor="middle">${names[focusId]}</text></g></svg></div><div class=legend>${['Father’s father','Father’s mother','Mother’s father','Mother’s mother'].map((s,i)=>'<span class=dot style="background:'+palette[i]+'"></span>'+s).join('')}<p>Hatching marks family leads · + opens a research question · Drag to pan</p></div>`
+}
+let es=true
+const tr=(a,b)=>es?a:b
+function headerText(){
+ views=[tr('Árbol','Tree'),tr('Índice','Names')]
+ document.documentElement.lang=tr('es','en')
+ document.title=tr('Nuestra familia','Our family')
+ $('header small').textContent=tr('PRIVADO  /  ARCHIVO FAMILIAR','PRIVATE  /  FAMILY ARCHIVE')
+ $('#language').textContent=tr('English','Español')
+ $('header button:last-child').textContent=tr('⌕ Buscar　⌘ K','⌕ Search　⌘ K')
+}
+function localize(s){
+ if(!es)return s.replace('+ opens a research question','+ marks an unknown parent')
+ for(const [a,b] of Object.entries({'Father’s father':'Abuelo paterno','Father’s mother':'Abuela paterna','Mother’s father':'Abuelo materno','Mother’s mother':'Abuela materna','Hatching marks family leads · + opens a research question · Drag to pan':'Rayado = por confirmar · + sin identificar · Arrastra para mover','Show leads':'Ver pistas','From ':'Desde ',' generations':' generaciones','Generations':'Generaciones','Tree centre':'Persona central','ROOT':'INICIO','Mother':'Madre','Father':'Padre','Open':'Pendiente'}))s=s.replaceAll(a,b)
+ return s
+}
+function panel(s){side.innerHTML=closeBtn+s;if(!side.open)side.showModal();side.scrollTop=0}
+function slot(i){if(ancestor(i))return person(ancestor(i));panel('<h2>'+tr('Por identificar','Unidentified parent')+'</h2>')}
+function person(i){
+ const row=(a,b,arr)=>arr.length?'<h3>'+tr(a,b)+'</h3>'+arr.map(personBtn).join(''):''
+ const siblings={1:[23,24],23:[1],24:[1],20:[32,33],32:[20],33:[20],7:[42,43,44],42:[7],43:[7],44:[7]}
+ const half={20:[34,35,36],34:[20],35:[20],36:[20]}
+ panel('<small>'+tr('REVISIÓN FAMILIAR · POR CONFIRMAR','FAMILY REVIEW · TENTATIVE')+'</small><h2>'+names[i]+'</h2>'+btn(tr('Centrar en el árbol','Center in tree'),'choose('+i+')',true)+row('Padres','Parents',(parents[i]||[]).filter(Boolean))+row('Hijos','Children',Object.keys(parents).filter(k=>parents[k].includes(i)))+row('Hermanos','Siblings',siblings[i]||[])+row('Medios hermanos','Half siblings',half[i]||[])+row('Cónyuge','Spouse',i===1?[20]:i===20?[1]:[])+row('Posible parentesco','Possible relative',i===41?[7]:i===7?[41]:[]))
+}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+function entries(q){return Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b],'es')).filter(i=>norm(names[i]).includes(norm(q))).map(personBtn).join('')||tr('Sin resultados','No matches')}
+function directory(){return '<div class=directory><h2>32 '+tr('nombres','names')+'</h2><input id=query type=search placeholder="'+tr('Buscar por nombre','Search names')+'" oninput="this.nextElementSibling.innerHTML=entries(this.value)"><div class=entries>'+entries('')+'</div></div>'}
+function searchPeople(){go(1);$('#query').focus()}
+document.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchPeople()}}
+$('#language').onclick=()=>{es=!es;render()}
+render()
+</script></html>
