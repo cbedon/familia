@@ -1,92 +1,584 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Bedon · Tello | Private archive</title><style>*{box-sizing:border-box}body{margin:0;color:#303d36;background:radial-gradient(ellipse at center,#fcfaf3,#f4f0e6);font:16px/1.6 Georgia,serif;min-height:100vh}header,nav,footer,.bar,.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;padding:3vh 4vw 0}h1,h2,h3{font-weight:400;line-height:1.13;margin:.3em 0}h1{font-size:clamp(28px,3.4vw,56px)}h2{font-size:2.1em}h3{font-size:1.4em}i{color:#987852}small,label,button,input,select,.sans{font:13px/1.5 'Segoe UI',sans-serif;color:inherit}small{font-size:11px;letter-spacing:.13em;color:#736e5f}button,select,input,nav,footer{border-radius:30px;border:1px solid #ddd8cc;padding:9px 16px;background:#fffdf7;cursor:pointer}button:hover,select:hover{background:#eae6db}button.active{background:#35493f;color:white}nav,footer{position:fixed;bottom:22px;padding:5px;gap:0;box-shadow:0 4px 18px #54391812}nav{left:4vw}footer{right:4vw}nav button,footer button{border:none;background:none}main{margin:2vh auto 120px;width:92%;max-width:1160px}.bar{justify-content:center;margin:10px auto}.stage{height:61vh;overflow:hidden;touch-action:none;cursor:grab}.stage svg{width:100%;height:100%;display:block}svg g[onclick]{cursor:pointer}svg g[onclick]:hover path,svg g[onclick]:hover circle{stroke:#423928;stroke-width:2}svg text{fill:#28342e;pointer-events:none}.legend{text-align:center;font:13px 'Segoe UI';color:#706959}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 5px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:20px;margin:30px auto}.card{border-radius:6px;text-align:left;display:block;width:100%;margin:5px 0;padding:18px}.sheet{background:#eee6d6;padding:18px;height:160px;font:italic 17px/1.5 Georgia;overflow:hidden;display:block;margin-bottom:15px;white-space:pre-line}img{max-width:100%;max-height:68vh;object-fit:contain}.row{display:grid;grid-template-columns:1fr 3fr 1fr;gap:20px;padding:24px 0;border-top:1px solid #cec8bb}.year{font-size:clamp(28px,5vw,66px);color:#947958;line-height:1}.row p{max-width:50ch}dialog{color:inherit;background:#faf7ef;border:0;padding:30px;max-width:100vw;max-height:100dvh}dialog::backdrop{background:#1a231e55}#side{margin:0 0 0 auto;height:100dvh;width:min(450px,100vw)}.close{float:right}.seal{display:grid;place-items:center;border-radius:50%;height:76px;width:76px;font-size:28px;margin:24px 0}.flex button{padding:7px 11px}#viewer{width:100%;height:100%;background:#212622;color:#ece9dd}#viewer button{background:#414a42;color:white;border:0}#viewer small{color:#c9c2b6}.spread{display:grid;grid-template-columns:2fr 1fr;gap:4vw;margin:5vh auto;max-width:1400px}.folio{background:#f3eddd;color:#3b3c35;padding:6%;white-space:pre-wrap;font-size:1.35em;align-self:center;overflow-wrap:anywhere}article{max-width:640px;margin:auto;font-size:1.18em}aside{position:sticky;top:12px;float:left;display:grid;gap:10px}a{color:inherit}hr{border:none;border-top:1px solid #ddd6c8;margin:24px 0}blockquote{margin:1em 0;border-left:3px solid #baa986;padding-left:18px}input[type=search]{width:100%;margin:14px 0;cursor:text}
-@media(max-width:900px){aside{float:none;position:static;display:flex;flex-wrap:wrap}.spread{display:block}.row{grid-template-columns:1fr 3fr}.row>button{grid-column:2}.stage{height:48vh}nav,footer{bottom:10px}nav button,footer button{font-size:12px;padding:8px}footer{bottom:65px}main{margin-bottom:140px}header button{padding:7px}.legend{line-height:2}}
-svg g[onclick] text{pointer-events:auto} .row .sheet{height:105px;font-size:14px}.row .card{padding:10px}
- .directory{max-width:860px;margin:auto;padding:110px 20px 130px}.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px}.entries button{text-align:left;font:inherit;white-space:normal}#side button:not(.close){white-space:normal;margin:4px}.directory input{width:100%;margin-bottom:20px}</style>
-<header><div><small>PRIVATE &nbsp; / &nbsp; FAMILY ARCHIVE</small><h1>Bedon <i>&</i> Tello</h1></div><div class="flex"><button id="language">Español</button><button onclick="searchPeople()">⌕ &nbsp; Search　⌘ K</button></div></header>
-<main></main><nav></nav><footer><button onclick="zoom(-1)">−</button><button id=percent onclick="reset()">100%</button><button onclick="zoom(1)">+</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()" title="Fullscreen">⛶</button></footer>
-<dialog id=side></dialog><dialog id=viewer></dialog>
-<script>const names={"1":"Cristhian Humberto Bedon Tello","2":"Jorge Humberto Bedon Capito","3":"Florcita Graciela Tello Tello","4":"Florencio Bedon Duchi","5":"Blanca Dora Capito Mera","6":"Angel Gilberto Tello Aguirre","7":"Emma Teresa Tello Brito","8":"Jeronimo Bedon","10":"Antonio Capito","11":"Victoria Mera","12":"Gregorio Tello","13":"Eloisa Aguirre","14":"Melquisidec Tello","15":"Delfina Brito","20":"Johany Bedon","23":"Kevin Alexander Bedon Tello","24":"Brian Brandon Bedon Tello","30":"Francisco Rodriguez","31":"Elisandra Leon","32":"Frankie Rodriguez","33":"Yashira Rodriguez","34":"Leslie Kelly Rodriguez","35":"Jaime Rodriguez","36":"Kyomy Leon","37":"Angie Pagan","38":"Andres Leon","39":"Sabath Rodriguez","40":"Antonia Santiago","41":"Aurelio Adalberto Tello","42":"Rafael Tello","43":"Visitacion Abigael Tello","44":"Angel Tello"},parents={"1":[2,3],"2":[4,5],"3":[6,7],"4":[8,null],"5":[10,11],"6":[12,13],"7":[14,15],"20":[30,31],"30":[39,40],"31":[38,37],"34":[30,null],"35":[30,null],"36":[null,31],"42":[14,15],"43":[14,15],"44":[14,15]};
-const $=s=>document.querySelector(s),main=$('main'),side=$('#side'),viewer=$('#viewer')
-let views;const palette=['#dec9a6','#b8cbb7','#b6ccdb','#e1bcb7']
-let view=0,depth=4,leads=true,z=1,x=0,y=0
-const btn=(label,fn,on=false,cls='')=>`<button class="${on?'active ':''}${cls}" onclick="${fn}">${label}</button>`
-const personBtn=i=>btn(names[i],'person('+i+')')
-const color=i=>i<2||i>15?'#dfd9c9':palette[i<4?(i-2)*2:Math.floor(i/2**(Math.floor(Math.log2(i))-2))-4]
-const closeBtn=btn('×','this.closest(\'dialog\').close()',false,'close')
-function go(i){view=i;z=1;x=y=0;side.close();render();scrollTo(0,0)}
-function render(){headerText();
- $('nav').innerHTML=views.map((v,i)=>btn(v,'go('+i+')',i===view)).join('')
- $('#percent').textContent=Math.round(z*100)+'%'
- main.style.fontSize=(view===0||view===3?1:z)+'em'
- main.innerHTML=view?directory():localize(tree())
- let el=$('.stage')
- if(el){
- el.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1:-1,e)}
- let drag
- el.onpointerdown=e=>{drag=[e.clientX,e.clientY,x,y]}
- el.onpointermove=e=>{if(!drag)return
- let dx=e.clientX-drag[0],dy=e.clientY-drag[1]
- if(Math.abs(dx)+Math.abs(dy)>5){el.setPointerCapture(e.pointerId);x=drag[2]+dx;y=drag[3]+dy;transform(false)}}
- el.onpointerup=el.onpointercancel=()=>drag=null
- transform(false)
- }}
-function transform(anim){let s=$('.stage svg');s.style.transition=anim?'transform .22s':'none';s.style.transform=`translate(${x}px,${y}px) scale(${z})`;$('#percent').textContent=Math.round(z*100)+'%'}
-function zoom(dir,e){
- let stage=$('.stage'),old=z;z=Math.min(stage?view===3?90:8:2,Math.max(.65,z*1.3**dir))
- if(!stage)return render()
- let r=stage.getBoundingClientRect(),a=e?e.clientX-r.left-r.width/2:0,b=e?e.clientY-r.top-r.height/2:0
- x=a+(x-a)*z/old;y=b+(y-b)*z/old
- if(view===3)render();else transform(true)
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Familia · TREE-01C</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#253e38;background:#f7f5ed;font:14px 'Segoe UI',sans-serif;overflow:hidden;--pine:#214b41;--rule:#deded3;--paper:#fffef9}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;background:none;border:0;padding:0}button:hover,select:hover{background-color:#eaece3}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #518078;outline-offset:2px}
+header,.row,.pill,.main,.peer,.tools,footer,.edge,.choice{display:flex;align-items:center}header,footer{justify-content:space-between;padding:0 3vw}header{height:80px;border-bottom:1px solid var(--rule);background:#fbfaf4;gap:12px}
+.brand{font:31px Georgia;letter-spacing:-1.2px;gap:11px}.brand svg{width:40px;height:44px}.kicker{font:600 10px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:1.6px;color:#657970}.brand span{padding-left:18px;border-left:1px solid #d5d9cd;margin-left:10px}
+.row{gap:10px}.pill,.tools{border:1px solid #d9dccf;background:var(--paper);box-shadow:0 2px 5px #30413007;border-radius:28px;gap:8px;font-size:13px;font-weight:500}.pill{padding:10px 15px;white-space:nowrap}.pill svg{width:17px;height:17px}kbd{font:11px sans-serif;color:#63736b;background:#efefe7;padding:3px 5px;border-radius:4px}
+#bar{height:70px;justify-content:space-between;padding:0 3vw;gap:8px;display:flex;align-items:center}
+#bar strong{font:22px Georgia}.tools{gap:2px;padding:4px}.tools>*{padding:8px 12px;border-radius:30px;white-space:nowrap}.tools .on{background:var(--pine);color:white}select{max-width:170px}
+#view{position:absolute;inset:150px 0 67px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(#76846c20 .85px,transparent 1px) center/20px 20px;user-select:none}
+#scene{transform-origin:0 0;position:absolute;transition:transform .32s ease}
+#scene>svg{overflow:visible;position:absolute;pointer-events:none}
+#view.drag{cursor:grabbing}.drag #scene{transition:none}
+.box,.peers{position:absolute;background:var(--paper);border:1px solid #d7dbcf;box-shadow:0 4px 12px #3336270a,0 1px 2px #272f2910;border-radius:14px}
+.box{width:238px;height:88px;border-top:4px solid var(--tone);color:#293f37}
+.main{text-align:left;gap:12px;padding:10px 14px;width:100%;height:100%;border-radius:11px}.selected{outline:2px solid #284f43;outline-offset:3px}
+.root{background:#224a40;color:#fffef6;border-color:#224a40}.root .main:hover{background:#31594c}.root small{color:#d1e0d6}
+.avatar{background:var(--tint);color:#263e37;display:grid;place-items:center;flex:none;border-radius:50%;width:43px;height:43px;font:17px Georgia}
+.main b{font:18px/1.1 Georgia;display:block;overflow-wrap:anywhere}.main small{display:block;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:5px}
+.expand{border:1px solid #c7cfc0;background:#fffef9;color:#33554a;border-radius:50%;width:28px;height:28px;font-size:20px;position:absolute;left:104px;top:-19px;z-index:2}
+.reverse .expand{top:auto;bottom:-17px}.peers{width:214px;padding:6px 8px;background:#fcfbf6}
+.peers:before{content:'';width:19px;border-top:2px dotted #8b9b8d;position:absolute;top:50%;right:100%}.left:before{left:100%}
+.peer{width:100%;border-radius:7px;gap:7px;text-align:left;min-height:29px;padding:4px 5px;font-size:13px;line-height:1.13}.peer em{font-size:11px;color:#56695e;font-style:normal;margin-left:auto}.peer span{max-width:135px;overflow-wrap:anywhere}.peer .mark{flex:none}.peer:hover{background:#ebeee6}.group{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:#5d7064;font-weight:600;padding:4px 5px 6px;border-bottom:1px solid var(--rule);width:100%;text-align:left}
+.mark{display:inline-block;background:#efc456;border:1px solid #ac862b;border-radius:50%;width:10px;height:10px}.mark.maybe{background:#dc873e;border-color:#a85721;border-radius:1px;transform:rotate(45deg)}
+.edge{position:absolute;justify-content:center;width:32px;height:32px;border-radius:50%;transform:translate(-50%,-50%)}.edge .mark{box-shadow:0 0 0 3px #f8f6ee;width:13px;height:13px}
+.box.maybe{border:2px dashed #c88047}.empty{display:grid;place-items:center;background:#f7f5ec;border:1px dashed #aaa;font:italic 16px Georgia;color:#6b776d;box-shadow:none}
+footer{position:absolute;height:67px;bottom:0;width:100%;gap:10px;border-top:1px solid var(--rule);background:#fbfaf4}
+.legend{font-size:12px;gap:17px;color:#51635a}.legend span{white-space:nowrap}.legend i{margin-right:6px}.tools .zoom{font-size:20px;padding:3px 12px}
+dialog{color:inherit;background:var(--paper);border:1px solid #d4d9cd;border-radius:20px;width:min(430px,94vw);padding:24px;max-height:86dvh;box-shadow:0 24px 80px #122f2530}dialog::backdrop{background:#122f253d}
+h2{font:27px/1.2 Georgia;margin:14px 0}p{line-height:1.55;color:#50625a}.choice{width:100%;gap:10px;text-align:left;border-top:1px solid var(--rule);padding:13px 4px}.choice small{margin-left:auto;color:#52695f}.choice b{font:17px Georgia}.close{float:right;font-size:23px;width:32px;height:32px;border-radius:50%}input{padding:12px;border:1px solid #bdc9bf;border-radius:8px;width:100%;margin:10px 0;background:#fff}
+.cta{background:var(--pine);color:white;margin:10px 0}.cta:hover{background:#446457}.badge{display:inline-block;font-size:12px;border-radius:14px;padding:5px 10px;background:#f7ebbc}.badge.maybe{background:#f9dfc9}
+@media(max-width:850px){.brand span,kbd,#bar strong,.guide{display:none}header{height:64px}.brand{font-size:25px;gap:5px}.brand svg{width:32px}.pill{padding:9px 11px}#bar{height:59px;justify-content:center}.tools>*{padding:7px 8px;font-size:12px}#view{inset:123px 0 92px}footer{height:92px;flex-direction:column-reverse;justify-content:center;gap:7px}.legend{font-size:11px}.row{gap:7px}.tools{gap:0}select{max-width:116px}}
+@media(max-width:480px){#find span{display:none}.brand{font-size:23px}.tools>*{padding:8px 6px}#bar{padding:0 3px}.legend{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.box{width:154px;height:114px;border-top-width:3px;border-radius:12px}
+.main{flex-direction:column;padding:8px 5px 7px;gap:3px;justify-content:space-between;text-align:center}
+.main b{font:17px/1.06 Georgia;letter-spacing:-.27px;text-wrap:balance}
+.avatar{font-size:13px;width:30px;height:30px}
+.main small{font-size:10px;letter-spacing:.6px;margin:0;line-height:14px;white-space:nowrap}
+.main .mark{margin-right:6px;width:8px;height:8px}
+.expand{left:115px;top:5px;width:26px;height:26px}
+.reverse .expand{top:5px;bottom:auto}
+.edge{width:28px;height:28px}
+.legend .guide{white-space:pre}
+@media(max-width:500px){.tools>*{padding:7px 5px}select{max-width:97px}#bar .tools>*{font-size:11px}}
+
+.box{width:148px;height:86px;border-radius:10px;box-shadow:0 2px 3px #253e3812}
+.main{padding:4px 4px 3px;gap:0;border-radius:8px}
+.main b{font:18px/1.01 Georgia;letter-spacing:-.45px;margin:auto;text-wrap:balance}
+.main small{font-weight:600;letter-spacing:.45px;font-size:10px;line-height:15px;color:#516459}
+.root .main small{color:#e1ebe1}
+.expand,.reverse .expand{left:auto;right:3px;bottom:2px;top:auto;width:21px;height:21px;font:17px/18px Arial}
+.edge .mark{width:11px;height:11px;box-shadow:0 0 0 2px #faf8f0}
+.edge{width:24px;height:24px}
+.main:hover{background:#eff2e9}
+#view{inset:76px 0 54px}
+footer{height:54px}
+header{height:76px}
+#bar{position:absolute;left:50%;top:3px;transform:translateX(-50%);padding:0}
+#bar strong,.brand span{display:none}
+@media(max-width:1010px){
+header{height:57px}#bar{top:57px;height:50px}#view{inset:108px 0 55px}.brand{font-size:23px}.brand svg{height:37px}footer{height:55px;flex-direction:row;justify-content:space-between}.guide{display:none}
 }
-function reset(){z=1;x=y=0;render()}
-let focusId=1
-function ancestor(slot){
- if(slot===1)return focusId
- return parents[ancestor(Math.floor(slot/2))]?.[slot%2]
+@media(max-width:590px){footer{height:80px;flex-direction:column-reverse;justify-content:center}#view{bottom:80px}}
+
+.tracing .box:not(.lit){opacity:.48}
+.tracing path:not(.lit){opacity:.18}
+.tracing .edge{opacity:.5}
+.tracing path.lit{stroke-width:3.6}
+.tracing .lit.box{box-shadow:0 0 0 2px var(--tone)}
+.main small{font-size:11px;letter-spacing:.15px}
+@media(min-width:1230px){.brand span{display:inline}}
+</style>
+<header><div class="brand row"><svg viewBox="0 0 48 48" fill="#315c4a"><path d="M23 45V27Q10 28 6 18q9 7 17 6V12h2v19q10-3 15-13-1 12-15 16v11z"/><path d="M23 15Q14 8 24 1q8 7-1 14M17 21Q6 22 4 9q13 1 13 12M29 20Q29 8 43 8q-2 12-14 12M17 35Q6 37 3 25q12 0 14 10M30 41q3-10 15-11-3 11-15 11"/></svg>Familia<span class="kicker" id="private"></span></div><div class="row"><button class="pill" id="find"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span></span><kbd>⌘ K</kbd></button><button class="pill" id="lang"></button><button class="pill" id="home">⌂</button></div></header>
+<section id="bar"><strong></strong><div class="tools" id="options"></div></section>
+<div id="view"><div id="scene"></div></div>
+<footer><div class="row legend"></div><div class="tools" id="zoom"></div></footer>
+<dialog id="modal"></dialog>
+<script>const DATA={"names":{"1":"Cristhian Humberto Bedon Tello","2":"Jorge Humberto Bedon Capito","3":"Florcita Graciela Tello Tello","4":"Florencio Bedon Duchi","5":"Blanca Dora Capito Mera","6":"Angel Gilberto Tello Aguirre","7":"Emma Teresa Tello Brito","8":"Jeronimo Bedon","10":"Antonio Capito","11":"Victoria Mera","12":"Gregorio Tello","13":"Eloisa Aguirre","14":"Melquisidec Tello","15":"Delfina Brito","20":"Johany Bedon","23":"Kevin Alexander Bedon Tello","24":"Brian Brandon Bedon Tello","30":"Francisco Rodriguez","31":"Elisandra Leon","32":"Frankie Rodriguez","33":"Yashira Rodriguez","34":"Leslie Kelly Rodriguez","35":"Jaime Rodriguez","36":"Kyomy Leon","37":"Angie Pagan","38":"Andres Leon","39":"Sabath Rodriguez","40":"Antonia Santiago","41":"Aurelio Adalberto Tello","42":"Rafael Tello","43":"Visitacion Abigael Tello","44":"Angel Tello"},"edges":[{"id":"slot-1-0","a":2,"b":1,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S002"]},{"id":"slot-1-1","a":3,"b":1,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Direct","refs":["S002"]},{"id":"slot-2-0","a":4,"b":2,"type":"parent","relation":"father slot","grade":"Probable","basis":"Contextual","refs":["S018"]},{"id":"slot-2-1","a":5,"b":2,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Contextual","refs":["S018"]},{"id":"slot-3-0","a":6,"b":3,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S004"]},{"id":"slot-3-1","a":7,"b":3,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Direct","refs":["S004"]},{"id":"slot-4-0","a":8,"b":4,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-5-0","a":10,"b":5,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-5-1","a":11,"b":5,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-6-0","a":12,"b":6,"type":"parent","relation":"father slot","grade":"Possible","basis":"Possible","refs":["S007"]},{"id":"slot-6-1","a":13,"b":6,"type":"parent","relation":"mother slot","grade":"Possible","basis":"Possible","refs":["S007"]},{"id":"slot-7-0","a":14,"b":7,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-7-1","a":15,"b":7,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-20-0","a":30,"b":20,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S012"]},{"id":"slot-20-1","a":31,"b":20,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Direct","refs":["S012"]},{"id":"slot-30-0","a":39,"b":30,"type":"parent","relation":"father slot","grade":"Probable","basis":"Contextual","refs":["S015","S012"]},{"id":"slot-30-1","a":40,"b":30,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Contextual","refs":["S015","S012"]},{"id":"slot-31-0","a":38,"b":31,"type":"parent","relation":"father slot","grade":"Probable","basis":"Contextual","refs":["S012"]},{"id":"slot-31-1","a":37,"b":31,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Contextual","refs":["S012"]},{"id":"slot-34-0","a":30,"b":34,"type":"parent","relation":"father slot","grade":"Probable","basis":"Contextual","refs":["S012"]},{"id":"slot-35-0","a":30,"b":35,"type":"parent","relation":"father slot","grade":"Probable","basis":"Contextual","refs":["S012"]},{"id":"slot-36-1","a":31,"b":36,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Contextual","refs":["S012"]},{"id":"slot-42-0","a":14,"b":42,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-42-1","a":15,"b":42,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-43-0","a":14,"b":43,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-43-1","a":15,"b":43,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-44-0","a":14,"b":44,"type":"parent","relation":"father slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"slot-44-1","a":15,"b":44,"type":"parent","relation":"mother slot","grade":"Probable","basis":"Direct","refs":["S018"]},{"id":"role-1-20","a":1,"b":20,"type":"partner","relation":"partner","grade":"Probable","basis":"Direct","refs":["S008"]},{"id":"role-1-23","a":1,"b":23,"type":"sibling","relation":"sibling","grade":"Probable","basis":"Direct","refs":["S009","S011"]},{"id":"role-1-24","a":1,"b":24,"type":"sibling","relation":"sibling","grade":"Probable","basis":"Direct","refs":["S011"]},{"id":"role-20-32","a":20,"b":32,"type":"sibling","relation":"sibling","grade":"Probable","basis":"Direct","refs":["S012"]},{"id":"role-20-33","a":20,"b":33,"type":"sibling","relation":"sibling","grade":"Probable","basis":"Direct","refs":["S012"]},{"id":"role-20-34","a":20,"b":34,"type":"sibling","relation":"paternal half-sibling","grade":"Probable","basis":"Direct","refs":["S012"]},{"id":"role-20-35","a":20,"b":35,"type":"sibling","relation":"paternal half-sibling","grade":"Probable","basis":"Direct","refs":["S012"]},{"id":"role-20-36","a":20,"b":36,"type":"sibling","relation":"maternal half-sibling","grade":"Probable","basis":"Direct","refs":["S012"]},{"id":"role-7-41","a":7,"b":41,"type":"sibling","relation":"sibling","grade":"Possible","basis":"Possible","refs":["S017","S018"]},{"id":"role-7-42","a":7,"b":42,"type":"sibling","relation":"sibling","grade":"Probable","basis":"Contextual","refs":["S018"]},{"id":"role-7-43","a":7,"b":43,"type":"sibling","relation":"sibling","grade":"Probable","basis":"Contextual","refs":["S018"]},{"id":"role-7-44","a":7,"b":44,"type":"sibling","relation":"sibling","grade":"Probable","basis":"Contextual","refs":["S018"]}]};'use strict'
+const $=s=>document.querySelector(s),view=$('#view'),scene=$('#scene'),modal=$('#modal')
+let es=false,root=-1,depth=5,peers=true,leads=false,reverse=false,z=1,x=0,y=0,W,H,anchor
+const overrides=new Map(),fold=new Set(),t=(a,b)=>es?b:a
+const {names,edges}=DATA, visible=e=>leads||e.grade!=='Possible',all=()=>edges.filter(visible)
+const parents=id=>all().filter(e=>e.type==='parent'&&e.b===id)
+const other=(e,id)=>e.a===id?e.b:e.a
+function siblings(id){
+ const result=new Map()
+ for(const e of all())if(e.type==='sibling'&&(e.a===id||e.b===id))result.set(other(e,id),[e])
+ for(const p of parents(id))for(const e of all())if(e.type==='parent'&&e.a===p.a&&e.b!==id&&!result.has(e.b))result.set(e.b,[p,e])
+ return result
 }
-function choose(id){focusId=+id;depth=focusId===1?4:3;leads=true;go(0)}
-function tree(){
- let R=100+(depth-1)*140,svg='<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#fff" stroke-opacity=".35"/></pattern></defs>'
- const point=(r,a)=>[-r*Math.cos(a),-r*Math.sin(a)]
- for(let g=1;g<depth;g++)for(let j=0;j<2**g;j++){
- let n=2**g,i=n+j,a=j*Math.PI/n,b=(j+1)*Math.PI/n,m=(a+b)/2,r=100+(g-1)*140,t=r+138
- let d=`M${point(r,a)} A${r} ${r} 0 0 1 ${point(r,b)} L${point(t,b)} A${t} ${t} 0 0 0 ${point(t,a)}Z`
- let id=ancestor(i),known=leads&&id,lines=known?names[id].split(' '):['＋',g===1||ancestor(Math.floor(i/2))===20?(j%2?'Mother':'Father'):'Open']
- if(lines.length===3)lines=[lines[0],lines.slice(1).join(" ")];if(lines.length===4)lines=[lines.slice(0,2).join(' '),lines.slice(2).join(' ')]
- let [u,v]=point(r+70,m),angle=g>2?(m*180/Math.PI-(m>Math.PI/2?180:0)):0
- svg+=`<g onclick="${known?'person':'slot'}(${known?id:i})"><path d="${d}" fill="${color(i)}" fill-opacity="${known?.89:.23}" stroke="#fffdf6" stroke-width="3"/>${known?'<path d="'+d+'" fill="url(#hatch)" stroke="#786d5d" stroke-dasharray="3 5" stroke-width=".8"/>':''}<text transform="translate(${u} ${v}) rotate(${angle})" text-anchor="middle" font-size="${g===4?12:g===3?15:17}" opacity="${known?1:.63}">${lines.map((l,k)=>`<tspan x="0" y="${(k-(lines.length-1)/2)*(g===4?14:19)+5}">${l}</tspan>`).join('')}</text></g>`
+const tones=[['#bf945d','#efe2c9'],['#819a76','#e1ebd9'],['#7198ad','#dae8ef'],['#bd8586','#f1dedd']]
+const tint=n=>'--tone:'+tones[n][0]+';--tint:'+tones[n][1]
+const initials=id=>names[id].split(' ').slice(0,2).map(s=>s[0]).join('')
+const maybe=e=>e.grade==='Possible'?'maybe':''
+const mark=e=>'<i class="mark '+maybe(e)+'"></i>'
+const probable=e=>maybe(e)?t('Possible','Posible'):t('Probable','Probable')
+const title=(text)=>'<span class="kicker">'+text+'</span>'
+const button=(label,fn,cls='',help='')=>'<button class="'+cls+'" onclick="'+fn+'" '+(help?'aria-label="'+help+'" title="'+help+'"':'')+'>'+label+'</button>'
+function role(e,id){
+ if(e.type==='partner')return t('Partner','Pareja')
+ if(e.type==='parent')return e.a===id?t('Child','Hijo/a'):e.relation==='mother slot'?t('Mother','Madre'):t('Father','Padre')
+ return e.relation.startsWith('paternal')?t('Paternal half-sibling','Medio hermano/a de padre'):e.relation.startsWith('maternal')?t('Maternal half-sibling','Medio hermano/a de madre'):t('Sibling','Hermano/a')
+}
+function controls(){
+ document.documentElement.lang=es?'es':'en'
+ $('#private').textContent=t('Private preview','Vista privada')
+ $('#lang').textContent=es?'English':'Español'
+ $('#home').textContent=t('Home','Inicio')
+ $('#find span').textContent=t('Find a person','Buscar persona')
+ $('#find').ariaLabel=$('#find span').textContent
+ $('#bar strong').textContent=t('Family tree','Árbol familiar')
+ $('#options').innerHTML='<select aria-label="'+t('Generations','Generaciones')+'" onchange="setDepth(+this.value)">'+[2,3,4,5,6].map(i=>'<option value="'+i+'" '+(i===depth?'selected':'')+'>'+i+' '+t('generations','generaciones')+'</option>').join('')+'</select>'+
+ button(t('Siblings','Hermanos'),'peers=!peers;draw()',peers?'on':'')+
+ button(t('Leads','Pistas'),'toggleLeads()',leads?'on':'')+
+ button(t('All','Todo'),'peers=true;setDepth(6)','',t('All generations','Todas las generaciones'))+button('⇅','reverse=!reverse;draw()',reverse?'on':'',t('Reverse generations','Invertir generaciones'))
+ $('#options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')))
+ $('.legend').innerHTML='<span><i class="mark"></i>'+t('Probable','Probable')+'</span><span><i class="mark maybe"></i>'+t('Possible','Posible')+'</span><span class="guide">'+t('━━ Parent   ┄┄ Sibling report','━━ Progenitor   ┄┄ Hermanos')+'</span>'
+ $('#zoom').innerHTML=button('−','scaleBy(.8)','zoom',t('Zoom out','Alejar'))+button('100%','scaleTo(1)','percent')+button('+','scaleBy(1.25)','zoom',t('Zoom in','Acercar'))+button(t('Fit tree','Ajustar'),'fit()')+button(t('Center','Centrar'),'center()')
+}
+function setDepth(n){depth=n;overrides.clear();draw()}
+function toggleLeads(){leads=!leads;if(!leads&&!all().some(e=>e.a===root||e.b===root))root=-1;draw()}
+function focusOn(id){modal.close();root=id;overrides.clear();fold.clear();draw();$('.root .main').focus({preventScroll:true});$('.root .main').blur()}
+function toggle(key,open){overrides.set(key,!open);draw()}
+function collapse(id){fold.has(id)?fold.delete(id):fold.add(id);draw()}
+function draw(){
+ controls()
+ const pitch=160, gap=18, sign=reverse?-1:1
+ let top=0
+ function build(id,key,g,tone,side,incoming){
+   top=Math.max(top,g)
+   const ps=id===-1?[{a:1,relation:'father slot',home:true},{a:20,relation:'mother slot',home:true}]:parents(id),available=id===-1||!!id&&edges.some(e=>e.b===id&&e.type==='parent')
+   const open=overrides.get(key)??(g<depth-1),children=[]
+   if(open&&available&&g<8)for(let j=0;j<2;j++){
+     const slot=j?'mother slot':'father slot',e=ps.find(p=>p.relation===slot)
+     const hidden=edges.some(p=>p.b===id&&p.type==='parent'&&p.relation===slot)
+     children.push(build(e?.a,key+j,g+1,g===0?j*2:g===1?tone+j:tone,j,e||{hidden}))
+   }
+   const left=[],right=[],both=[],plain=[]
+   if(peers&&id&&id!==-1)for(const [b,links] of siblings(id)){
+     const common=ps.filter(p=>parents(b).some(q=>q.a===p.a))
+     const item={id:b,e:links[0],common}
+     if(common.length>1)both.push(item)
+     else if(common.length)(common[0].relation==='father slot'?left:right).push(item)
+     else plain.push(item)
+   }
+   const primary={id,main:true,common:ps}
+   const center=side?[primary,...both]:[...both,primary]
+   const before=side?plain.splice(0,Math.floor(plain.length/2)):plain.splice(0)
+   const row=[...left,...before,...center,...plain,...right]
+   const width=Math.max(row.length*pitch,children.length?children[0].width+gap+children[1].width:0)
+   return {id,key,g,tone,side,incoming,children,available,open,row,width,primary,center}
  }
- return `<div class=bar><select aria-label="Generations" onchange="depth=+this.value;reset()">${[2,3,4,5].map(i=>`<option value="${i}" ${depth===i?'selected':''}>${i} generations</option>`).join('')}</select><select aria-label="Tree centre" onchange="choose(this.value)">${[...new Set([1,20,focusId])].map(k=>`<option value="${k}" ${focusId===k?'selected':''}>From ${names[k].split(' ')[0]}</option>`).join('')}</select>${btn(leads?'✓ Show leads':'Show leads','leads=!leads;render()',leads)}</div><div class=stage><svg viewBox="${-R-12} ${-R-12} ${2*R+24} ${R+75}">${svg}<g onclick="person(${focusId})"><path d="M-98 0A98 98 0 0 1 98 0Z" fill="#374e43"/><text text-anchor="middle" y="-44" style="fill:white;font-size:28px">${names[focusId][0]}B</text><text y="-18" text-anchor="middle" style="fill:white;font:11px sans-serif;letter-spacing:3px">ROOT</text><text y="35" font-size="23" text-anchor="middle">${names[focusId]}</text></g></svg></div><div class=legend>${['Father’s father','Father’s mother','Mother’s father','Mother’s mother'].map((s,i)=>'<span class=dot style="background:'+palette[i]+'"></span>'+s).join('')}<p>Hatching marks family leads · + opens a research question · Drag to pan</p></div>`
+ const tree=build(root,'r',0,1,1,null)
+
+ // Only reserve room for people actually present in a given generation.
+ const rows=[]
+ function collect(n){
+   ;(rows[n.g]??=[]).push(n)
+   n.children.forEach(collect)
+ }
+ collect(tree)
+ const spacing=(a,b)=>a.key.slice(0,-1)===b.key.slice(0,-1)?0:gap
+ const bounds=rows.map(row=>row.reduce((sum,n,i)=>sum+n.row.length*pitch+(i?spacing(row[i-1],n):0),0))
+ W=Math.max(...bounds);const rise=Math.max(158,Math.min(203,((view.clientHeight-18)*W/(view.clientWidth-24)-122)/Math.max(1,top)));H=top*rise+122
+ for(const [g,row] of rows.entries()){
+   let offset=0
+   for(const [i,n] of row.entries()){
+     if(i)offset+=spacing(row[i-1],n)
+     n.base=offset;offset+=pitch*n.row.length
+   }
+   const free=W-bounds[g]
+   let prev=0
+   for(const [i,n] of row.entries()){
+     let shift=free/2
+     if(g){
+       const child=rows[g-1].find(r=>r.children.includes(n))
+       const desired=(child.center[0].x+child.center.at(-1).x)/2
+       const outer=child.row.filter(p=>p.common.length===1&&!p.main&&p.common[0].a===n.id)
+       const stretch=outer.length?Math.max(pitch*.62,Math.abs(desired-outer[0].x)*.55):pitch*.61
+       const target=desired+(n.side?stretch:-stretch)
+       shift=Math.max(prev,Math.min(free,target-n.base-(n.row.indexOf(n.primary)+.5)*pitch))
+       if(g===top&&g>2)shift=0;else if(row.length>2)shift=.78*shift+.22*free*(i/(row.length-1))
+     }
+     n.offset=Math.max(prev,shift);prev=n.offset
+     n.row.forEach((p,j)=>p.x=n.base+n.offset+pitch*(j+.5))
+     n.x=n.primary.x
+   }
+ }
+ const svg=[],cards=[],groups=[]
+ function route(d,color,dash='',tag=''){
+    svg.push('<path '+tag+' d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+(dash||'none')+'"/>')
+ }
+ function dot(e,u,v,id,b){
+   cards.push('<button class="edge" style="left:'+u+'px;top:'+v+'px" onclick="linkInfo('+id+','+b+')" aria-label="'+names[b]+' · '+names[id]+' · '+probable(e)+'">'+mark(e)+'</button>')
+ }
+ function place(n,l){
+   const {g,key,tone,row,width,primary,children,center}=n
+   const y=reverse?64+g*rise:H-64-g*rise
+   n.y=y
+   if(!g)anchor=n
+   if(!n.id){
+     cards.push('<div class="box empty" style="left:'+(n.x-74)+'px;top:'+(y-43)+'px">'+(n.incoming.hidden?t('Lead hidden','Pista oculta'):t('Unknown parent','Progenitor desconocido'))+'</div>')
+     return
+   }
+   children.forEach(c=>place(c,0))
+   for(const p of row){
+     const id=p.id,e=p.main?n.incoming:p.e,half=e?.relation?.includes('half')
+     const label=root===-1&&g===1&&p.main?t('Branch','Rama'):p.main?(!g?t('In focus','En foco'):g===1?t('Parent','Progenitor'):g===2?t('Grandparent','Abuelo/a'):t('Gen. ','Gen. ')+(g+1)):
+       half?(e.relation.startsWith('paternal')?t('Half · father','Medio · padre'):t('Half · mother','Medio · madre')):
+       p.common.length===1?t('Shared parent','En común'):p.common.length===2&&!p.e?.relation.includes('sibling')?t('Shared parents','En común'):t('Sibling','Hermano/a')
+     const badge=p.main?'':mark(p.e)
+     const content=id===-1?'<b>'+t('Our family','Nuestra familia')+'</b><small>'+t('All branches','Todas las ramas')+'</small>':'<b>'+names[id]+'</b><small>'+badge+label+'</small>'
+     const exp=p.main&&n.available&&g?button(n.open?'−':'+',"toggle('"+key+"',"+n.open+")",'expand',(n.open?t('Collapse','Contraer'):t('Expand','Ampliar'))+' · '+names[id]):''
+     const color=!p.main&&p.common.length===1?children.find(c=>c.id===p.common[0].a)?.tone??tone:tone
+     const style='left:'+(p.x-74)+'px;top:'+(y-43)+'px;'+tint(color)
+     const fn=id===-1?'document.getElementById(&quot;find&quot;).click()':p.main?'person('+id+')':'relative('+n.id+','+id+')'
+     cards.push('<div data-id="'+id+'" class="box '+(!g&&p.main?'root ':'')+(e?maybe(e):'')+'" style="'+style+'">'+button(content,fn,'main')+exp+'</div>')
+   }
+   // A sibling report is a separate track on the descendant side of the row.
+   const reported=row.filter(p=>!p.main&&(!p.common.length||!children.length))
+   for(const p of reported){
+     const dx=Math.sign(p.x-n.x),u=n.x+dx*46,v=y+sign*58
+     const data='data-sibling="'+n.id+'-'+p.id+'"'
+     route('M'+u+' '+(y+sign*43)+' V'+v+' H'+p.x+' V'+(y+sign*43),maybe(p.e)?'#c07837':'#76847f','5 6',data)
+   }
+   if(!children.length)return
+
+   groups.push({parents:children.map(c=>c.id).filter(Boolean),kids:center.map(p=>p.id),primary:n.id})
+   const centerX=(center[0].x+center.at(-1).x)/2
+   const fork=Math.min(children[1].x-20,Math.max(children[0].x+20,centerX))
+   const bus=y-sign*59,branch=y-sign*(rise-70),join=branch+sign*(row.some(p=>!p.main&&p.common.length===1)?Math.min(26,rise-137):0)
+   for(const c of children){
+     const e=c.incoming,color=!c.id?'#a3aaa1':maybe(e)?'#bf762e':tones[c.tone][0]
+     const from=c.y+sign*43,dash=!c.id||maybe(e)?'4 5':''
+     const tag='data-link="'+c.id+'-'+n.id+'"'
+     route('M'+c.x+' '+from+' V'+(join-sign*7)+' Q'+c.x+' '+join+' '+(c.x+(c.side?-7:7))+' '+join+' H'+fork,color,dash,tag)
+     if(c.id&&!e.home)dot(e,c.x,from+sign*13,n.id,c.id)
+     for(const p of row.filter(p=>!p.main&&p.common.length===1&&p.common[0].a===c.id)){
+       const claim=parents(p.id).find(r=>r.a===c.id)
+       route('M'+c.x+' '+branch+' H'+p.x+' V'+(y-sign*43),color,'','data-parent="'+c.id+'-'+p.id+'"')
+       dot(claim,p.x,y-sign*58,p.id,c.id)
+     }
+   }
+   const trunk='data-trunk="'+n.id+'"'
+   const turn=(join+bus)/2
+   route('M'+fork+' '+join+' C'+fork+' '+turn+' '+centerX+' '+turn+' '+centerX+' '+bus,'#536e63','',trunk)
+   for(const p of center)route('M'+centerX+' '+bus+' H'+p.x+' V'+(y-sign*43),'#536e63','','data-child="'+p.id+'"')
+
+ }
+ place(tree,0)
+ scene.className=reverse?'reverse':''
+ scene.innerHTML='<svg width="'+W+'" height="'+H+'">'+svg.join('')+'</svg>'+cards.join('')
+
+ function trace(target){
+   const item=target?.closest('[data-id]')
+   const id=Number(item?.dataset.id)
+   const lit=new Set([id])
+   scene.classList.toggle('tracing',!!id)
+   const keys=new Set()
+   for(const group of groups){
+     const {parents,kids,primary}=group
+     if(!parents.includes(id)&&!kids.includes(id))continue
+     keys.add('trunk-'+primary)
+     for(const a of parents)if(a===id||kids.includes(id)){
+       keys.add('link-'+a+'-'+primary);lit.add(a)
+     }
+     for(const b of kids)if(b===id||parents.includes(id)){
+       keys.add('child-'+b);lit.add(b)
+     }
+   }
+   for(const path of scene.querySelectorAll('path')){
+     const [kind,pair]=Object.entries(path.dataset)[0]
+     const pairIDs=pair.split('-').map(Number)
+     const direct=['sibling','parent'].includes(kind)&&pairIDs.includes(id)
+     if(direct)pairIDs.forEach(v=>lit.add(v))
+     path.classList.toggle('lit',direct||keys.has(kind+'-'+pair))
+   }
+   for(const box of scene.querySelectorAll('.box'))box.classList.toggle('lit',lit.has(+box.dataset.id))
+ }
+ scene.onpointerover=e=>{if(e.pointerType==='mouse'&&!active.size)trace(e.target)}
+ scene.onpointerleave=()=>trace(null)
+ scene.onfocus=e=>{if(e.target.matches(':focus-visible'))trace(e.target)}
+ scene.onblur=()=>trace(null)
+ fit(true)
 }
-let es=true
-const tr=(a,b)=>es?a:b
-function headerText(){
- views=[tr('Árbol','Tree'),tr('Índice','Names')]
- document.documentElement.lang=tr('es','en')
- document.title=tr('Nuestra familia','Our family')
- $('header small').textContent=tr('PRIVADO  /  ARCHIVO FAMILIAR','PRIVATE  /  FAMILY ARCHIVE')
- $('#language').textContent=tr('English','Español')
- $('header button:last-child').textContent=tr('⌕ Buscar　⌘ K','⌕ Search　⌘ K')
+function update(){
+ scene.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'
+ $('.percent').textContent=Math.round(z*100)+'%'
 }
-function localize(s){
- if(!es)return s.replace('+ opens a research question','+ marks an unknown parent')
- for(const [a,b] of Object.entries({'Father’s father':'Abuelo paterno','Father’s mother':'Abuela paterna','Mother’s father':'Abuelo materno','Mother’s mother':'Abuela materna','Hatching marks family leads · + opens a research question · Drag to pan':'Rayado = por confirmar · + sin identificar · Arrastra para mover','Show leads':'Ver pistas','From ':'Desde ',' generations':' generaciones','Generations':'Generaciones','Tree centre':'Persona central','ROOT':'INICIO','Mother':'Madre','Father':'Padre','Open':'Pendiente'}))s=s.replaceAll(a,b)
- return s
+function fit(auto=false){
+ z=Math.min(1.14,(view.clientWidth-24)/W,(view.clientHeight-14)/H)
+ if(auto&&view.clientWidth<760){z=Math.min(1.08,(view.clientWidth-20)/320);center();return}
+ x=(view.clientWidth-W*z)/2;y=(view.clientHeight-H*z)/2;update()
 }
-function panel(s){side.innerHTML=closeBtn+s;if(!side.open)side.showModal();side.scrollTop=0}
-function slot(i){if(ancestor(i))return person(ancestor(i));panel('<h2>'+tr('Por identificar','Unidentified parent')+'</h2>')}
-function person(i){
- const row=(a,b,arr)=>arr.length?'<h3>'+tr(a,b)+'</h3>'+arr.map(personBtn).join(''):''
- const siblings={1:[23,24],23:[1],24:[1],20:[32,33],32:[20],33:[20],7:[42,43,44],42:[7],43:[7],44:[7]}
- const half={20:[34,35,36],34:[20],35:[20],36:[20]}
- panel('<small>'+tr('REVISIÓN FAMILIAR · POR CONFIRMAR','FAMILY REVIEW · TENTATIVE')+'</small><h2>'+names[i]+'</h2>'+btn(tr('Centrar en el árbol','Center in tree'),'choose('+i+')',true)+row('Padres','Parents',(parents[i]||[]).filter(Boolean))+row('Hijos','Children',Object.keys(parents).filter(k=>parents[k].includes(i)))+row('Hermanos','Siblings',siblings[i]||[])+row('Medios hermanos','Half siblings',half[i]||[])+row('Cónyuge','Spouse',i===1?[20]:i===20?[1]:[])+row('Posible parentesco','Possible relative',i===41?[7]:i===7?[41]:[]))
+function center(){x=view.clientWidth/2-(anchor.center[0].x+anchor.center.at(-1).x)*z/2;y=(reverse?90:view.clientHeight-90)-anchor.y*z;update()}
+function scaleTo(k,a=view.clientWidth/2,b=view.clientHeight/2){
+ k=Math.max(.08,Math.min(2.4,k));x=a-(a-x)*k/z;y=b-(b-y)*k/z;z=k;update()
 }
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-function entries(q){return Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b],'es')).filter(i=>norm(names[i]).includes(norm(q))).map(personBtn).join('')||tr('Sin resultados','No matches')}
-function directory(){return '<div class=directory><h2>32 '+tr('nombres','names')+'</h2><input id=query type=search placeholder="'+tr('Buscar por nombre','Search names')+'" oninput="this.nextElementSibling.innerHTML=entries(this.value)"><div class=entries>'+entries('')+'</div></div>'}
-function searchPeople(){go(1);$('#query').focus()}
-document.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchPeople()}}
-$('#language').onclick=()=>{es=!es;render()}
-render()
-</script></html>
+function scaleBy(k){scaleTo(k*z)}
+const active=new Map()
+let moved=false
+view.onpointerdown=e=>{
+ if(!active.size)moved=false
+ active.set(e.pointerId,[e.clientX,e.clientY])
+}
+view.onpointermove=e=>{
+ const last=active.get(e.pointerId);if(!last)return
+ const dx=e.clientX-last[0],dy=e.clientY-last[1]
+ if(!moved&&Math.hypot(dx,dy)<4)return
+ moved=true;view.setPointerCapture(e.pointerId);view.classList.add('drag')
+ const q=[...active].find(([k])=>k!==e.pointerId)?.[1]
+ if(q)scaleTo(z*Math.hypot(q[0]-e.clientX,q[1]-e.clientY)/Math.max(1,Math.hypot(q[0]-last[0],q[1]-last[1])),q[0],q[1]-view.offsetTop)
+ else{x+=dx;y+=dy;update()}
+ active.set(e.pointerId,[e.clientX,e.clientY])
+}
+view.onpointerup=view.onpointercancel=e=>{active.delete(e.pointerId);if(!active.size)view.classList.remove('drag')}
+view.addEventListener('click',e=>{if(moved&&e.detail){e.stopPropagation();moved=false}},true)
+view.onwheel=e=>{e.preventDefault();scaleTo(z*Math.exp(-e.deltaY*.0015),e.clientX,e.clientY-view.offsetTop)}
+function dialog(html){
+ modal.innerHTML=button('×','modal.close()','close',t('Close','Cerrar'))+html
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0;modal.querySelector('button').focus()
+}
+function person(id){
+ const rel=all().filter(e=>e.a===id||e.b===id)
+ let choices=rel.map(e=>button(mark(e)+'<b>'+names[other(e,id)]+'</b><small>'+role(e,id)+'</small>','linkInfo('+id+','+other(e,id)+')','choice')).join('')
+ for(const [b,steps] of siblings(id))if(steps.length>1)choices+=button('<b>'+names[b]+'</b><small>'+t('Shared parent','Progenitor común')+'</small>','relative('+id+','+b+')','choice')
+ dialog(title(t('Family','Familia'))+'<h2>'+names[id]+'</h2>'+button(t('Center tree here','Centrar el árbol aquí'),'focusOn('+id+')','pill cta')+'<p>'+t('Choose a connection to see its sources.','Elige una conexión para ver sus fuentes.')+'</p>'+choices)
+}
+function relative(a,b){
+ const path=siblings(a).get(b)
+ if(path.length===1)return linkInfo(a,b)
+ const shared=parents(a).filter(p=>parents(b).some(q=>q.a===p.a))
+ dialog(title(t('Recorded parents in common','Progenitores en común'))+'<h2>'+names[b]+'</h2><p>'+names[a]+' · '+names[b]+'</p>'+shared.map(e=>'<p>'+names[e.a]+'</p>'+[a,b].map(id=>button(names[id]+' → '+names[e.a],'linkInfo('+id+','+e.a+')','choice')).join('')).join('')+button(t('View family','Ver familia'),'person('+b+')','pill cta'))
+}
+function linkInfo(id,b){
+ const e=all().find(e=>e.a===id&&e.b===b||e.a===b&&e.b===id)
+ const explain=e.basis==='Direct'?t('Reported directly by family.','Relato directo de la familia.'):e.basis==='Contextual'?t('Inferred from family context.','Se deduce del contexto familiar.'):t('Candidate only. The identity or relationship is uncertain.','Solo una pista. La identidad o el parentesco es incierto.')
+ const common=parents(id).filter(p=>parents(b).some(q=>p.a===q.a))
+ dialog(title(role(e,id))+'<h2>'+names[b]+'</h2><p>'+t('Connection to ','Conexión con ')+names[id]+'</p><span class="badge '+maybe(e)+'">'+probable(e)+'</span><p>'+explain+' '+t('Proposed assessment, pending verification.','Evaluación provisional, pendiente de verificación.')+'</p>'+(common.length?'<p>'+t('Shared parent','Progenitor en común')+' · '+common.map(c=>names[c.a]).join(' · ')+'</p>':'')+title(t('Vault sources','Fuentes del archivo'))+'<p>'+e.refs.join(' · ')+'</p>'+button(t('View family','Ver familia'),'person('+b+')','pill cta')+button('← '+names[id],'person('+id+')','choice'))
+}
+function search(){
+ dialog(title(t('Find a person','Buscar persona'))+'<input type="search" aria-label="'+t('Name','Nombre')+'"><section></section>')
+ const input=modal.querySelector('input'),normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ input.oninput=()=>{modal.querySelector('section').innerHTML=Object.keys(names).filter(k=>all().some(e=>e.a===+k||e.b===+k)&&normalize(names[k]).includes(normalize(input.value))).map(id=>button('<b>'+names[id]+'</b>','person('+id+')','choice')).join('')||t('No matches. Check the leads filter.','Sin resultados. Revisa el filtro de pistas.')}
+ input.oninput();input.focus()
+}
+$('#find').onclick=search
+$('#lang').onclick=()=>{es=!es;draw()}
+$('#home').onclick=()=>{depth=5;leads=reverse=false;peers=true;focusOn(-1)}
+document.onkeydown=e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}
+ if(modal.open||e.target.tagName==='SELECT')return
+ if(e.key==='+'||e.key==='=')scaleBy(1.2)
+ if(e.key==='-')scaleBy(.8)
+ if(e.key==='0')fit()
+}
+scene.addEventListener('focusin',e=>scene.onfocus(e))
+scene.addEventListener('focusout',()=>scene.onblur())
+view.addEventListener('focusin',e=>{
+ if(!e.target.matches(':focus-visible'))return
+ const r=e.target.getBoundingClientRect(),v=view.getBoundingClientRect()
+ if(r.top<v.top||r.bottom>v.bottom||r.left<0||r.right>v.width){x+=v.width/2-r.left-r.width/2;y+=v.top+v.height/2-r.top-r.height/2;update()}
+})
+window.onresize=()=>fit(true)
+draw()
+</script><style>
+@media(min-width:1011px) and (max-width:1500px){header{height:57px}#bar{top:57px;height:50px}#view{top:108px}.brand span{display:none}}
+#familyUpdates{background:#315c4a;color:#fff;gap:7px;min-height:38px}
+#familyUpdates:before{content:"";border-radius:50%;background:#f3cc72;width:8px;height:8px}
+dialog:has(.news){width:min(560px,94vw);overflow:auto;overscroll-behavior:contain}
+.news h2{margin:10px 0}.news article{border-top:1px solid #d7d7ca;padding:16px 0}
+.news h3{font:23px/1.15 Georgia,serif;margin:10px 0 5px}
+.news p,.news li{font:15px/1.5 system-ui;margin:7px 0}
+.news small{display:block;color:#59665e;line-height:1.5;margin:10px 0}
+.news em{font:600 12px system-ui;border-radius:16px;background:#dceadd;color:#295139;padding:5px 10px;display:inline-block}
+.news .prob{background:#ffdfbd;color:#75421b}.news .open{background:#f8ebae;color:#584813}
+.news .pill{display:inline-flex;margin:4px 4px 0 0;border:1px solid #b6c5b7;min-height:40px}
+.news ol{padding-left:20px}
+@media(max-width:620px){header .brand svg,#find span,header kbd{display:none}header{padding:0 7px;gap:3px}header .row{gap:4px}header .pill{padding:8px;font-size:12px}#familyUpdates:before{display:none}}
+@media(max-width:370px){header .brand{font-size:17px}header .pill{padding:6px}}
+</style>
+<script>
+const updatesButton=document.createElement('button')
+updatesButton.id='familyUpdates'
+updatesButton.className='pill'
+$('#find').before(updatesButton)
+function labelUpdates(){updatesButton.textContent=t('Updates','Novedades')}
+labelUpdates()
+$('#lang').addEventListener('click',labelUpdates)
+function viewBranch(id){leads=true;focusOn(id)}
+function familyUpdates(){
+ const jump=id=>button(t('View ','Ver a ')+names[id].split(' ')[0],'viewBranch('+id+')','pill')
+ const item=(kind,label,heading,body,ref,ids)=>'<article><em class="'+kind+'">'+label+'</em><h3>'+heading+'</h3><p>'+body+'</p><small>'+ref+'</small>'+ids.map(jump).join('')+'</article>'
+ const evidence=t('In the record','En el documento'),likely=t('Probable link','Vínculo probable'),open=t('Investigating','En investigación')
+ dialog('<button class="pill openBranch" data-dir="index">'+t('Explore all branches','Explorar todas las ramas')+' ›</button><div class="news">'+title(t('Puerto Rico & Ecuador · 25 Dec 2026','Puerto Rico y Ecuador · 25 dic 2026'))+
+ '<h2>'+t('Family discoveries','Hallazgos familiares')+'</h2><p>'+t('These records come from several branches. Each entry explains which connections we’re still checking.','Estos documentos proceden de varias ramas. Cada ficha explica qué vínculos seguimos investigando.')+'</p>'+
+ item('open',open,'Gregorio Tello M.',
+ t('Palmira recorded a married witness in 1916 and a Gregorio Tello M. in 1930 and 1931. One handwritten surname may read Morano. The transcript says Marino and the family tree says Moreno. We need a record naming Eloisa or Ángel to identify him.','En Palmira figura un testigo casado en 1916 y un Gregorio Tello M. en 1930 y 1931. Un apellido manuscrito parece decir Morano. La transcripción dice Marino y el árbol familiar dice Moreno. Hace falta una partida que nombre a Eloisa o a Ángel para identificarlo.'),
+ 'S057 · S075–S079',[])+
+ item('prob',likely,'Cruz Eudoxia Tello',
+ t('Cruz Eudoxia and Melquisedec named the same parents in separate declarations. They were probably siblings. Manuel Aguirre named the same parents in two files, but accounts differ over his first wife’s name, María or Mariana.','Cruz Eudoxia y Melquisedec nombraron a los mismos padres en declaraciones distintas. Probablemente eran hermanos. Manuel Aguirre nombró a los mismos padres en dos expedientes, pero el nombre de su primera esposa aparece como María o Mariana.'),
+ 'S034 · S063 · S066 · S069',[])+
+ item('open',open,'Alfredo Brito',
+ t('Alfredo named David Brito and Visitación Zúñiga as his parents. A later entry calls him Enriqueta Tello’s husband and describes him as a judge. He may be Delfina’s brother. We still need her mother’s full name in a separate record.','Alfredo nombró a David Brito y Visitación Zúñiga como sus padres. Otra partida lo identifica como esposo de Enriqueta Tello y juez. Podría ser hermano de Delfina. Falta comprobar el nombre completo de la madre de Delfina en otra partida.'),
+ 'S034 · S035 · S068 · S070',[])+
+ item('open',open,t('Julio or Antonio?','¿Julio o Antonio?'),
+ t('In April 1929, Julio Capito and Victoria Mera or Mora told the priest in Tixán they intended to marry. Our family remembers Blanca Dora’s father as Antonio. A birth or baptism naming both parents could tell us whether this couple belongs here.','En abril de 1929, Julio Capito y Victoria Mera o Mora expresaron ante el párroco de Tixán su intención de casarse. La familia recuerda que el padre de Blanca Dora se llamaba Antonio. Una partida de nacimiento o bautismo que nombre a ambos padres podría aclarar el vínculo.'),
+ 'S018 · S054 · S055', [5])+
+ item('open',open,t('Two family lists','Dos listas familiares'),
+ t('The family lists five siblings for Ángel Gilberto and five for Blanca Dora. We’re checking each name against parish records. Antonio Capito Mera is listed as Blanca Dora’s brother. We’re keeping him separate from the Antonio named as her father.','La familia señala cinco hermanos de Ángel Gilberto y cinco de Blanca Dora. Estamos cotejando cada nombre con los libros parroquiales. Antonio Capito Mera figura como hermano de Blanca Dora. Lo distinguimos del Antonio mencionado como su padre.'),
+ 'S053 · S054', [6,5])+
+ item('open',open,'Antonia · Juan · Felipe · Carmen',
+ t('In 1940, the census in Vega Redonda, Comerío lists Antonia and Juan as daughter and son of Andrés. Felipe and Carmen appear as children too. In 1950, a likely match for the household in Dajaos lists Felipe and Carmen R. as grandchildren. We still need a record naming their parents.','En 1940, el censo de Vega Redonda, Comerío, registra a Antonia y Juan como hijos de Andrés. Felipe y Carmen también figuran como hijos. En 1950, en un hogar de Dajaos que parece ser el mismo, Felipe y Carmen R. figuran como nietos. Falta un documento que nombre a sus padres.'),
+ 'S044 · S045 · Comerío / Bayamón', [40])+
+ item('open',open,'Juan Santiago y Santiago · Andrés Santiago Rosado',
+ t('Juan’s 1926 birth in Corozal names Andrés and Leonarda. The grandparents match the family in María Antonia’s birth entry where the writing is legible. Andrés’s death certificate names Juan as his son and gives November 3, 1963. The family tree says January 3. We’re still checking whether María Antonia was the Antonia in Comerío.','El acta de nacimiento de Juan en Corozal en 1926 nombra a Andrés y Leonarda. Los nombres legibles de los abuelos coinciden con los del acta de María Antonia. En la defunción de Andrés, Juan figura como hijo. El acta indica el 3 de noviembre de 1963 y el árbol familiar el 3 de enero. Falta comprobar si María Antonia era la Antonia de Comerío.'),
+ 'S037 · S041 · S042 · Corozal / Naranjito', [40])+
+ item('record',evidence,'Leonarda Santiago Santiago',
+ t('The informant on Leonarda’s 1970 death record signed as Juan Santiago Santiago. The relationship field says “Hijo” (son). A family recollection also mentions Juanito. Whether the two names refer to the same person is still open.','Juan Santiago Santiago firmó como informante en el acta de defunción de Leonarda de 1970. El parentesco indicado es «Hijo». Un relato familiar también menciona a Juanito. Falta comprobar si se trata de la misma persona.'),
+ 'S039 · S040 · Naranjito', [40])+
+ item('open',open,'María Antonia Santiago y Santiago',
+ t('A Naranjito birth names Andrés and Leonarda. Another registration names María Leonarda and lists the same four grandparents. Inés and María Antonia are probably siblings. We still need to link this family to the Antonia in Comerío.','Un nacimiento en Naranjito nombra a Andrés y Leonarda. Otra partida nombra a María Leonarda y a los mismos cuatro abuelos. Inés y María Antonia probablemente eran hermanas. Falta comprobar el vínculo con la Antonia de Comerío.'),
+ 'S016 · S037–S039 · Naranjito', [40])+
+ item('open',open,'Pablo Tello',
+ t('A witness signed twice in Palmira in 1924. Is he the Pablo named as Melquisedec’s father? Neither signature identifies his family.','Un testigo firmó dos veces en Palmira en 1924. ¿Es el padre de Melquisedec? Ninguna de las firmas identifica a su familia.'),
+ 'S036 · Palmira', [14])+
+ item('record',evidence,t('Two families in one entry','Dos familias en una partida'),
+ t('On 4 May 1924, Melquisedec Tello and Delfina Brito declared their intention to marry. He named Pablo Tello and Magdalena Villagrán as his parents. Her parents are recorded as David Brito and Visitación. The wedding date remains open.','El 4 de mayo de 1924, Melquisedec Tello y Delfina Brito declararon su intención de casarse. Sus padres eran Pablo Tello y Magdalena Villagrán por parte de él, y David Brito y Visitación por parte de ella. Falta confirmar la fecha de la boda.'),
+ t('S034 · Marriage investigation 12 · Image 16','S034 · Información matrimonial 12 · Imagen 16'),[14,15])+
+ item('prob',likely,'Visitación Zúñiga',
+ t('A 1930 burial names her husband David Brito and her parents Casimiro Zúñiga and María Rodríguez. The couple and parish match the earlier entry. The burial does not name Delfina.','Una partida de sepultura de 1930 nombra a su esposo David Brito y a sus padres Casimiro Zúñiga y María Rodríguez. Coinciden la pareja y la parroquia. La partida no menciona a Delfina.'),
+ t('S035 · Burial 41 · Page 223','S035 · Sepultura 41 · Página 223'),[15])+
+ item('prob',likely,'Octavio “El Zurdo” Tello',
+ t('Octavio and Melquisedec both named Pablo Tello and Magdalena Villagrán as their parents. The tribute reports a 1926 marriage in Bucay. In 1929 Octavio and Dioselina declared their intention to marry in church and mentioned a civil ceremony. The two dates may refer to different events.','Octavio y Melquisedec nombraron a Pablo Tello y Magdalena Villagrán como sus padres. El homenaje menciona un matrimonio en Bucay en 1926. En 1929 Octavio y Dioselina declararon su intención de casarse por la Iglesia y mencionaron una ceremonia civil. Las fechas podrían corresponder a actos distintos.'),
+ 'S032–S034 · S072',[14])+
+ item('open',open,t('Other possible relatives','Otros posibles familiares'),
+ t('Carlos, Úrsula and María Emperatriz Tello also appear with the same parents. David Brito Zúñiga is a possible brother of Delfina from an unsourced tree. Genaro Tello appears as a witness in another entry. His relationship is unknown.','Carlos, Úrsula y María Emperatriz Tello figuran con los mismos padres. Un árbol sin fuentes sugiere que David Brito Zúñiga podría ser hermano de Delfina. Genaro Tello aparece como testigo en otra partida. Se desconoce su parentesco.'),
+ 'S029–S031 · EC17 · EC19',[])+
+ '<article><em class="open">'+open+'</em><h3>'+t('What we’ll check next','Próximos pasos')+'</h3><ol>'+
+ [t('Emma Teresa’s birth or baptism to check the family account naming her parents (S018).','Buscar el nacimiento o bautismo de Emma Teresa para comprobar los nombres de sus padres según la familia (S018).'),
+ t('The wedding entry for Melquisedec and Delfina.','Localizar la partida de matrimonio de Melquisedec y Delfina.'),
+ t('Both baptisms and the Brito–Zúñiga marriage to verify the previous generation.','Revisar ambos bautismos y el matrimonio Brito–Zúñiga para verificar la generación anterior.'),
+ t('Find a record linking Antonia’s parents and spouse.','Buscar un documento que identifique a los padres y al esposo de Antonia.'),
+ t('Compare the Bucay civil register and Palmira wedding entries for Octavio and Dioselina.','Cotejar el registro civil de Bucay y las partidas matrimoniales de Palmira para Octavio y Dioselina.')].map(s=>'<li>'+s+'</li>').join('')+'</ol>'+jump(7)+'</article></div>')
+}
+updatesButton.onclick=familyUpdates
+const originalPerson=person
+person=function(id){
+ originalPerson(id)
+ if([7,14,15,40].includes(+id))modal.querySelector('h2').insertAdjacentHTML('afterend',button(t('Investigating · ','En investigación · ')+(+id===40?'Naranjito':'Palmira'),'familyUpdates()','pill'))
+}
+</script>
+<!-- generated branches -->
+<script>
+;(function directory(groups){
+ const base=typeof shadow==='undefined'?document:shadow
+ const style=document.createElement('style')
+ style.textContent=`
+ #find{position:relative}
+ #find .tally{position:absolute;top:-8px;right:-3px;display:inline-block;font:600 11px system-ui;color:white;background:#285345;border-radius:12px;padding:2px 6px}
+ #modal:has(.directory){width:min(680px,95vw);overscroll-behavior:contain;overflow:auto}
+ .directory input{width:100%;margin:12px 0}
+ .directory h3{font:22px Georgia;margin:20px 0 6px}
+ .directory .cluster{margin:15px 0 20px;padding-left:14px;border-left:2px dashed #c08549}
+ .directory .family{border-color:#d3ac35}
+ .directory .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:7px;margin:8px 0}
+ .directory .choice{font:17px/1.15 Georgia;display:block;border:1px solid #dcdcd0;padding:11px;border-radius:11px;background:#fffef8;min-height:50px;overflow-wrap:anywhere}
+ .directory .choice:hover,.directory .choice:focus-visible{background:#eef3e9}
+ .dirTag{display:inline-block;background:#fff0ad;color:#604d10;padding:4px 8px;border-radius:15px;font:600 12px system-ui;margin:3px 3px 3px 0}
+ .dirTag.review{background:#ffe2c4;color:#834713}.dirTag.record{background:#d4ebd7;color:#235438}.dirTag.unknown{background:white;border:1px solid #ccc;color:#56594e}
+ .directory small{font:12px system-ui;color:#52695f}
+ .directory .pill,.openBranch{margin:6px 4px 6px 0;min-height:40px}
+ .openBranch{display:flex;background:#fff0ad;color:#58470e}
+ .main small .extraCount{border-radius:8px;background:#ffec99;color:#514210;padding:1px 4px;letter-spacing:0}
+ .main small .extraCount.review{background:#ffd3a4;color:#713813}
+ .box.selectedLead{outline:3px solid #bd9022;outline-offset:2px}
+ @media(max-width:510px){#find .tally{display:none}.directory .choice{padding:9px}#modal:has(.directory){padding:15px}}
+ `
+ ;(base.head||base).append(style)
+ const originalIDs=Object.keys(names).map(Number)
+ const rows=groups.flatMap(g=>g.people.map(name=>({...g,name})))
+ rows.forEach((r,i)=>{r.id=10000+i;names[r.id]=r.name})
+ const at=a=>rows.filter(r=>r.anchor===a)
+ const tag=k=>'<span class="dirTag '+k+'">'+({
+ family:t('Family reported','Relato familiar'),review:t('Investigating','En investigación'),
+ record:t('Documented in record','En el documento'),unknown:t('Unknown','Sin datos')})[k]+'</span>'
+ const label=g=>t(g.en,g.es)
+ const make=(text,key,cls='pill')=>'<button class="'+cls+'" data-dir="'+key+'">'+text+'</button>'
+ const jump=a=>make('↗ '+names[a],'go'+a,'pill cta')
+ const note=g=>g.kind==='family'?t('Probable sibling by family report. Which parents they shared remains unknown.','Hermandad probable según la familia. No se sabe qué progenitores compartían.'):g.kind==='record'?t('Green marks what the record says. The link to this branch is still under investigation.','El verde indica lo que dice el documento. Seguimos investigando la conexión con esta rama.'):t('From Leslie’s tree. The identity or connection needs verification.','Del árbol de Leslie. Falta verificar la identidad o el vínculo.')
+ function detail(r){
+  dialog('<div class="directory">'+title(t('Branch','Rama')+' · '+names[r.anchor])+'<h2>'+r.name+'</h2>'+tag(r.kind)+(r.kind==='record'?tag('review'):'')+'<h3>'+label(r)+'</h3><p>'+note(r)+'</p><small>'+r.ref+'</small><p>'+make(t('See branch','Ver rama'),'branch'+r.anchor)+
+   (r.kind==='family'?make(t('Show in tree','Mostrar en el árbol'),'show'+r.id,'pill cta'):jump(r.anchor))+'</p>'+make(t('All names','Todos los nombres'),'index')+'</div>')
+ }
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
+ function directoryView(a=0){
+  dialog('<div class="directory">'+title(t('Family directory','Directorio familiar'))+'<h2>'+(a?names[a]:t('All branches','Todas las ramas'))+'</h2>'+
+   (a?jump(a)+make(t('All names','Todos los nombres'),'index'):'')+
+   '<input type="search" aria-label="'+t('Name','Nombre')+'" placeholder="'+t('Search names','Buscar nombres')+'">'+
+   '<div>'+['family','review','record','unknown'].map(tag).join('')+'</div><section></section></div>')
+  const input=modal.querySelector('input')
+  input.oninput=()=>{
+   const q=normalize(input.value),match=s=>normalize(s).includes(q)
+   let html=''
+   for(const id of new Set(groups.map(g=>g.anchor))){
+    if(a&&a!==id)continue
+    let cards=''
+    for(const g of groups.filter(g=>g.anchor===id)){
+     const list=rows.filter(r=>r.people===g.people&&(match(r.name)||match(names[id])))
+     if(!list.length)continue
+     cards+='<div class="cluster '+g.kind+'">'+tag(g.kind)+(g.kind==='record'?tag('review'):'')+'<br><b>'+label(g)+'</b> <small>· '+g.ref+'</small><div class="grid">'+list.map(r=>make(r.name,'item'+r.id,'choice')).join('')+'</div></div>'
+    }
+    if(cards)html+=(a?'':'<h3>'+make(names[id]+' ›','branch'+id)+'</h3>')+cards
+   }
+   const main=a?[]:originalIDs.filter(id=>match(names[id]))
+   const core=main.length?'<h3>'+t('Tree profiles','Perfiles del árbol')+'</h3><div class="grid">'+main.map(id=>button('<b>'+names[id]+'</b>','person('+id+')','choice')).join('')+'</div>':''
+   modal.querySelector('section').innerHTML=(q?core+html:html+core)||t('No matches','Sin resultados')
+  }
+  input.oninput()
+  if(!a)input.focus()
+ }
+ let selected=0,rendering=false
+ const oldDraw=draw,oldSiblings=siblings,oldRelative=relative,oldPerson=person
+ siblings=function(id){
+  const out=oldSiblings(id)
+  if(rendering&&id===root)for(const r of at(id))if(r.kind==='family')out.set(r.id,[{a:id,b:r.id,type:'sibling',relation:'reported sibling',grade:'Probable'}])
+  return out
+ }
+ relative=function(a,b){if(b>=10000)return detail(rows[b-10000]);oldRelative(a,b);branchLink(b)}
+ function branchLink(id){
+  const list=at(+id)
+  if(list.length)modal.querySelector('h2').insertAdjacentHTML('afterend',make(t('Explore branch','Explorar rama')+' · '+list.length+' ›','branch'+id,'pill openBranch'))
+ }
+ person=function(id){
+  if(!all().some(e=>e.a===+id||e.b===+id)){leads=true;draw()}
+  oldPerson(id);branchLink(id)
+ }
+ search=()=>directoryView()
+ $('#find').onclick=search
+ function decorate(){
+  const find=$('#find')
+  find.querySelector('.tally')?.remove()
+  find.insertAdjacentHTML('beforeend','<span class="tally">'+(rows.length+originalIDs.length)+'</span>')
+  find.ariaLabel=t('Find a person','Buscar persona')
+  for(const box of scene.querySelectorAll('.box[data-id]')){
+   const id=+box.dataset.id,list=at(id)
+   if(id>=10000){
+    box.querySelector('small').innerHTML='<span class="extraCount">'+t('Family report','Relato familiar')+'</span>'
+    box.classList.toggle('selectedLead',selected===id)
+   }else if(list.length){
+    const count=list.filter(r=>r.kind==='family').length
+    box.querySelector('small').insertAdjacentHTML('beforeend',' <span class="extraCount '+(count?'':'review')+'">+'+list.length+'</span>')
+   }
+  }
+ }
+ draw=function(){rendering=true;try{oldDraw()}finally{rendering=false}decorate()}
+ modal.addEventListener('click',ev=>{
+  const key=ev.target.closest('[data-dir]')?.dataset.dir
+  if(!key)return
+  const id=Number(key.replace(/\D/g,'')),r=rows[id-10000]
+  if(key==='index')return directoryView()
+  if(key.startsWith('branch'))return directoryView(id)
+  if(key.startsWith('item'))return detail(r)
+  const dest=r?r.anchor:id
+  if(!all().some(e=>e.a===dest||e.b===dest)){leads=true;draw()}
+  if(key.startsWith('core'))return person(dest)
+  selected=r?id:0
+  if(r)peers=true
+  if(typeof archive!=='undefined')archive.select(dest)
+  focusOn(dest)
+  if(r){
+   const card=scene.querySelector('.selectedLead')
+   if(card){z=1;x=view.clientWidth/2-card.offsetLeft-74;y=view.clientHeight/2-card.offsetTop-43;update()}
+  }
+ })
+ if(scene.children.length)decorate()
+})([{"anchor":3,"en":"Reported siblings","es":"Hermanos según la familia","ref":"FAM-01B","people":["Maria Clemencia Tello Tello","Emma Cecilia Tello Tello","Mario Gilberto Tello Tello","Cesar Arturo Tello Tello","Marien Deidamia Tello Tello","Elsa Beatriz Tello Tello","Teresita de Jesus Tello Tello","Carlos Eduardo Tello Tello","Rosa Elena Tello Tello","Fausto Cornelio Tello Tello","Gladys Patricia Tello Tello","Jorge Ramiro Tello Tello","Jaime Remigio Tello Tello"],"kind":"family"},{"anchor":4,"en":"Reported siblings","es":"Hermanos según la familia","ref":"EC11","people":["Angel Bedon Duchi","Olmedo Bedon Duchi","Graciela Bedon Duchi"],"kind":"family"},{"anchor":6,"en":"Reported siblings","es":"Hermanos según la familia","ref":"S053","people":["Wilfrido Tello Aguirre","Gonzalo Tello Aguirre","Clementina Tello Aguirre","Jose Tello Aguirre","Cesar Tello Aguirre"],"kind":"family"},{"anchor":5,"en":"Reported siblings","es":"Hermanos según la familia","ref":"S054","people":["Mariana Capito Mera","Antonio Capito Mera","Teresa Capito Mera","Santos Capito Mera","Laura Capito Mera"],"kind":"family"},{"anchor":30,"en":"Possible siblings","es":"Posibles hermanos","ref":"Leslie · GEDCOM","people":["Juan Rodriguez Santiago","Felipe Santiago","Carmen Santiago"],"kind":"review"},{"anchor":40,"en":"Possible parents","es":"Posibles padres","ref":"Leslie · GEDCOM","people":["Andres Santiago","Leonarda Santiago"],"kind":"review"},{"anchor":40,"en":"Possible brother","es":"Posible hermano","ref":"Leslie · GEDCOM","people":["Juan Santiago"],"kind":"review"},{"anchor":34,"en":"Possible mother","es":"Posible madre","ref":"Leslie · GEDCOM","people":["Lillian Lamar"],"kind":"review"},{"anchor":34,"en":"Lillian’s family · Martínez / Rodríguez","es":"Familia de Lillian · Martínez / Rodríguez","ref":"Leslie · GEDCOM","people":["Luis Miguel Martinez Padilla","Rosalina Rodriguez Martinez","Eufrocina Martinez Rodriguez","Luis Martinez"],"kind":"review"},{"anchor":34,"en":"Luis Miguel’s possible parents","es":"Posibles padres de Luis Miguel","ref":"Leslie · GEDCOM","people":["Cecilio Martinez","Eufrosina Padilla"],"kind":"review"},{"anchor":34,"en":"Rosalina’s family","es":"Familia de Rosalina","ref":"Leslie · GEDCOM","people":["Nicomedes Rodriguez","Ramon Cruz Rodriguez"],"kind":"review"},{"anchor":34,"en":"Lillian’s branch · Ingles","es":"Rama de Lillian · Ingles","ref":"Leslie · GEDCOM","people":["John J Ingles","Joshua Ingles"],"kind":"review"},{"anchor":34,"en":"Connection to John unclear","es":"Vínculo con John sin aclarar","ref":"Leslie · GEDCOM","people":["Jennifer Cullen"],"kind":"review"},{"anchor":35,"en":"Listed with Jamie · identity open","es":"Junto a Jamie · identidad pendiente","ref":"Leslie · GEDCOM","people":["Nathan Merit"],"kind":"review"},{"anchor":40,"en":"Birth entries · daughters of Andrés and Leonarda","es":"Nacimientos · hijas de Andrés y Leonarda","ref":"S037 · S038","people":["María Antonia Santiago y Santiago","Inés Santiago"],"kind":"record"},{"anchor":40,"en":"Grandparents in those entries","es":"Abuelos en esas partidas","ref":"S037 · S038","people":["Lino Santiago","María Rosado","Cornelio Santiago","Marta Santiago"],"kind":"record"},{"anchor":40,"en":"Separate birth entries · compare names","es":"Partidas distintas · comparar nombres","ref":"S041 · S046 · S047","people":["Juan Santiago y Santiago","Maria Francisca Santiago y Santiago","Juana Francisca Santiago y Santiago"],"kind":"record"},{"anchor":40,"en":"Another birth entry · separate comparison","es":"Otro nacimiento · comparación aparte","ref":"S048","people":["Juana Francisca Santiago y Santiago"],"kind":"record"},{"anchor":40,"en":"Death entry · father recorded as Marcelino, not Lino","es":"Defunción · figura Marcelino en vez de Lino","ref":"S042","people":["Andrés Santiago Rosado","Marcelino Santiago"],"kind":"record"},{"anchor":40,"en":"Couple in a birth entry","es":"Pareja en una partida de nacimiento","ref":"S049","people":["Francisca Santiago","Carmelo Rivera y Lozada"],"kind":"record"},{"anchor":40,"en":"Death entry · compare household","es":"Defunción · comparar hogar","ref":"S050","people":["Jesús Rivera Santiago"],"kind":"record"},{"anchor":40,"en":"Other given names in the census","es":"Otros nombres en el censo","ref":"S051","people":["Iluminado","Alberto","Catalino"],"kind":"record"},{"anchor":14,"en":"Parents named by the applicant","es":"Padres declarados por el solicitante","ref":"S034","people":["Pablo Tello","Magdalena Villagran"],"kind":"record"},{"anchor":15,"en":"Parents named by the applicant · surname unclear","es":"Padres declarados por la solicitante · apellido dudoso","ref":"S034","people":["David Brito","Visitacion"],"kind":"record"},{"anchor":15,"en":"Burial · compare maternal identity","es":"Entierro · cotejar identidad materna","ref":"S035","people":["Visitación Zúñiga","Casimiro Zúñiga","María Rodríguez"],"kind":"record"},{"anchor":14,"en":"Other entries naming the same parental pair","es":"Otras partidas con los mismos padres","ref":"S029 · S030 · S031","people":["Carlos Tello","Úrsula Tello","María Emperatriz Tello"],"kind":"record"},{"anchor":14,"en":"Burial · parents and child","es":"Entierro · padres e hija","ref":"S033","people":["Octavio Tello","Dioselina Albuja","María Natividad Tello"],"kind":"record"},{"anchor":5,"en":"Marriage intention · compare Antonio and Julio","es":"Intención matrimonial · comparar Antonio y Julio","ref":"S055","people":["Julio Capito","Victoria Mera o Mora"],"kind":"record"},{"anchor":12,"en":"Semira and her parents · comparison only","es":"Semira y sus padres · solo comparación","ref":"S056","people":["Semira Tello","Camilo Tello","Felicia Moreno"],"kind":"record"},{"anchor":12,"en":"Married witness · identity open","es":"Testigo casado · identidad pendiente","ref":"S057","people":["Gregorio Tello","Bartolo Molina"],"kind":"record"},{"anchor":12,"en":"Signed for Manuel and Francisco · identity open","es":"Firmó por Manuel y Francisco · identidad pendiente","ref":"S058 · S059","people":["Gregorio Tello","Manuel Baquilema","Francisco Baquilema"],"kind":"record"},{"anchor":12,"en":"Separate witnesses · kinship unknown","es":"Otros testigos · parentesco desconocido","ref":"S059 · S060","people":["Juan Capito","Jenaro Tello"],"kind":"record"},{"anchor":14,"en":"Witness signatures · compare with later record","es":"Firmas de testigo · cotejar con el documento posterior","ref":"S061 · S062 · S036","people":["Pablo Tello","Francisco Robalino"],"kind":"record"},{"anchor":12,"en":"Marriage applicants and their parents · compare Semira","es":"Pretendientes y sus padres · comparar con Semira","ref":"S063","people":["Mariana Tello","Camilo Tello","Felicia Moreno","Manuel Aguirre","Hilario Aguirre","Betsabé Brito"],"kind":"record"},{"anchor":13,"en":"Witnesses · possible namesake","es":"Testigos · posible homónimo","ref":"S064","people":["Arturo Tello","Manuel Aguirre"],"kind":"record"},{"anchor":14,"en":"Married farmer and witness · identity open","es":"Agricultor casado y testigo · identidad pendiente","ref":"S065","people":["Pablo Tello"],"kind":"record"},{"anchor":12,"en":"Named as wife and husband · comparison only","es":"Nombrados como esposa y esposo · solo comparación","ref":"S066","people":["Mariana Tello","Manuel Aguirre"],"kind":"record"},{"anchor":14,"en":"Witness · possible match","es":"Testigo · posible coincidencia","ref":"S067","people":["Melquisedec Tello"],"kind":"record"},{"anchor":15,"en":"Possible brother of Delfina and his family","es":"Posible hermano de Delfina y su familia","ref":"S068","people":["Alfredo Brito","David Brito","Visitación Zúñiga","Enriqueta E. Tello","Jenaro Tello","Elisa Roldán"],"kind":"record"},{"anchor":14,"en":"Probable sister of the applicant and her intended husband","es":"Probable hermana del solicitante y su pretendiente","ref":"S069","people":["Cruz Eudoxia Tello","Manuel Aguirre"],"kind":"record"},{"anchor":15,"en":"Husband and wife named in a witness statement","es":"Esposos en la declaración de testigos","ref":"S070","people":["Alfredo Brito","Enriqueta Tello"],"kind":"record"},{"anchor":7,"en":"Different parents · comparison only","es":"Otros padres · solo comparación","ref":"S071","people":["Arturo Tello","José Tello","Mariana Brito","Rosa Aurora Alvear"],"kind":"record"},{"anchor":14,"en":"Octavio and Dioselina · applicants and parents","es":"Octavio y Dioselina · pretendientes y padres","ref":"S072","people":["Octavio Tello","Dioselina Albuja","Pablo Tello","Magdalena Villagrán","Benjamín Albuja","Carmen Bravo"],"kind":"record"},{"anchor":12,"en":"Camilo as witness · compare Felicia","es":"Camilo como testigo · cotejar con Felicia","ref":"S073","people":["Camilo Tello","Felicia Moreno"],"kind":"record"},{"anchor":14,"en":"Signature by request · identity open","es":"Firma a ruego · identidad pendiente","ref":"S074","people":["Melquisedec Tello"],"kind":"record"},{"anchor":12,"en":"Married witness · second surname uncertain","es":"Testigo casado · segundo apellido dudoso","ref":"S075 · S076 · S077 · S078","people":["Gregorio Tello M.","Bartolomé Molina","Feliciano Roldán"],"kind":"record"},{"anchor":12,"en":"Another married witness entry · initial only","es":"Testigo casado · solo consta la inicial","ref":"S079","people":["Gregorio Tello M.","Jenaro Logroño"],"kind":"record"},{"anchor":14,"en":"Witness with Bartolomé Molina","es":"Testigo junto a Bartolomé Molina","ref":"S080","people":["Melquisedec Tello"],"kind":"record"}])
+</script>
+</html>
