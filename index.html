@@ -411,7 +411,7 @@ function familyUpdates(){
 updatesButton.onclick=familyUpdates
 </script>
 <script>
-;(function directory(groups){
+;(function directory(groups,peopleCount){
  const base=typeof shadow==='undefined'?document:shadow
  const style=document.createElement('style')
  style.textContent=`
@@ -437,6 +437,7 @@ updatesButton.onclick=familyUpdates
  `
  ;(base.head||base).append(style)
  const originalIDs=Object.keys(names).map(Number)
+ const total=peopleCount(names,groups)
  const rows=groups.flatMap(g=>g.people.map(name=>({...g,name})))
  rows.forEach((r,i)=>{r.id=10000+i;names[r.id]=r.name})
  const at=a=>rows.filter(r=>r.anchor===a)
@@ -497,7 +498,8 @@ updatesButton.onclick=familyUpdates
  function decorate(){
   const find=$('#find')
   find.querySelector('.tally')?.remove()
-  find.insertAdjacentHTML('beforeend','<span class="tally">'+(rows.length+originalIDs.length)+'</span>')
+  find.insertAdjacentHTML('beforeend','<span class="tally">'+total+'</span>')
+  find.querySelector('.tally').title=t('Unique profiles and additional names','Perfiles únicos y nombres adicionales')
   find.ariaLabel=t('Find a person','Buscar persona')
   for(const box of scene.querySelectorAll('.box[data-id]')){
    const id=+box.dataset.id,list=at(id)
@@ -531,6 +533,21 @@ updatesButton.onclick=familyUpdates
   }
  })
  if(scene.children.length)decorate()
-})([{"anchor":3,"kind":"family","people":["Maria Clemencia Tello Tello","Emma Cecilia Tello Tello","Mario Gilberto Tello Tello","Cesar Arturo Tello Tello","Marien Deidamia Tello Tello","Elsa Beatriz Tello Tello","Teresita de Jesus Tello Tello","Carlos Eduardo Tello Tello","Rosa Elena Tello Tello","Fausto Cornelio Tello Tello","Gladys Patricia Tello Tello","Jorge Ramiro Tello Tello","Jaime Remigio Tello Tello"]},{"anchor":4,"kind":"family","people":["Angel Bedon Duchi","Olmedo Bedon Duchi","Graciela Bedon Duchi"]},{"anchor":6,"kind":"family","people":["Wilfrido Tello Aguirre","Gonzalo Tello Aguirre","Clementina Tello Aguirre","Jose Tello Aguirre","Cesar Tello Aguirre"]},{"anchor":5,"kind":"family","people":["Mariana Capito Mera","Antonio Capito Mera","Teresa Capito Mera","Santos Capito Mera","Laura Capito Mera"]},{"anchor":30,"kind":"review","people":["Juan Rodriguez Santiago","Felipe Santiago","Carmen Santiago"]},{"anchor":40,"kind":"review","people":["Andres Santiago","Leonarda Santiago","Juan Santiago","María Antonia Santiago y Santiago","Inés Santiago","Lino Santiago","María Rosado","Cornelio Santiago","Marta Santiago","Juan Santiago y Santiago","Maria Francisca Santiago y Santiago","Juana Francisca Santiago y Santiago","Andrés Santiago Rosado","Marcelino Santiago","Francisca Santiago","Carmelo Rivera y Lozada","Jesús Rivera Santiago","Iluminado","Alberto","Catalino"]},{"anchor":34,"kind":"review","people":["Lillian Lamar","Luis Miguel Martinez Padilla","Rosalina Rodriguez Martinez","Eufrocina Martinez Rodriguez","Luis Martinez","Cecilio Martinez","Eufrosina Padilla","Nicomedes Rodriguez","Ramon Cruz Rodriguez","John J Ingles","Joshua Ingles","Jennifer Cullen"]},{"anchor":35,"kind":"review","people":["Nathan Merit"]},{"anchor":14,"kind":"review","people":["Pablo Tello","Magdalena Villagran","Carlos Tello","Úrsula Tello","María Emperatriz Tello","Octavio Tello","Dioselina Albuja","María Natividad Tello","Francisco Robalino","Melquisedec Tello","Cruz Eudoxia Tello","Manuel Aguirre","Magdalena Villagrán","Benjamín Albuja","Carmen Bravo"]},{"anchor":15,"kind":"review","people":["David Brito","Visitacion","Visitación Zúñiga","Casimiro Zúñiga","María Rodríguez","Alfredo Brito","Enriqueta E. Tello","Jenaro Tello","Elisa Roldán","Enriqueta Tello"]},{"anchor":5,"kind":"review","people":["Julio Capito","Victoria Mera o Mora"]},{"anchor":12,"kind":"review","people":["Semira Tello","Camilo Tello","Felicia Moreno","Gregorio Tello","Bartolo Molina","Manuel Baquilema","Francisco Baquilema","Juan Capito","Jenaro Tello","Mariana Tello","Manuel Aguirre","Hilario Aguirre","Betsabé Brito","Gregorio Tello M.","Bartolomé Molina","Feliciano Roldán","Jenaro Logroño"]},{"anchor":13,"kind":"review","people":["Arturo Tello","Manuel Aguirre"]},{"anchor":7,"kind":"review","people":["Arturo Tello","José Tello","Mariana Brito","Rosa Aurora Alvear"]}])
+})([{"anchor":3,"kind":"family","people":["Maria Clemencia Tello Tello","Emma Cecilia Tello Tello","Mario Gilberto Tello Tello","Cesar Arturo Tello Tello","Marien Deidamia Tello Tello","Elsa Beatriz Tello Tello","Teresita de Jesus Tello Tello","Carlos Eduardo Tello Tello","Rosa Elena Tello Tello","Fausto Cornelio Tello Tello","Gladys Patricia Tello Tello","Jorge Ramiro Tello Tello","Jaime Remigio Tello Tello"]},{"anchor":4,"kind":"family","people":["Angel Bedon Duchi","Olmedo Bedon Duchi","Graciela Bedon Duchi"]},{"anchor":6,"kind":"family","people":["Wilfrido Tello Aguirre","Gonzalo Tello Aguirre","Clementina Tello Aguirre","Jose Tello Aguirre","Cesar Tello Aguirre"]},{"anchor":5,"kind":"family","people":["Mariana Capito Mera","Antonio Capito Mera","Teresa Capito Mera","Santos Capito Mera","Laura Capito Mera"]},{"anchor":30,"kind":"review","people":["Juan Rodriguez Santiago","Felipe Santiago","Carmen Santiago"]},{"anchor":40,"kind":"review","people":["Andres Santiago","Leonarda Santiago","Juan Santiago","María Antonia Santiago y Santiago","Inés Santiago","Lino Santiago","María Rosado","Cornelio Santiago","Marta Santiago","Juan Santiago y Santiago","Maria Francisca Santiago y Santiago","Juana Francisca Santiago y Santiago","Andrés Santiago Rosado","Marcelino Santiago","Francisca Santiago","Carmelo Rivera y Lozada","Jesús Rivera Santiago","Iluminado","Alberto","Catalino"]},{"anchor":34,"kind":"review","people":["Lillian Lamar","Luis Miguel Martinez Padilla","Rosalina Rodriguez Martinez","Eufrocina Martinez Rodriguez","Luis Martinez","Cecilio Martinez","Eufrosina Padilla","Nicomedes Rodriguez","Ramon Cruz Rodriguez","John J Ingles","Joshua Ingles","Jennifer Cullen"]},{"anchor":35,"kind":"review","people":["Nathan Merit"]},{"anchor":14,"kind":"review","people":["Pablo Tello","Magdalena Villagran","Carlos Tello","Úrsula Tello","María Emperatriz Tello","Octavio Tello","Dioselina Albuja","María Natividad Tello","Francisco Robalino","Melquisedec Tello","Cruz Eudoxia Tello","Manuel Aguirre","Magdalena Villagrán","Benjamín Albuja","Carmen Bravo"]},{"anchor":15,"kind":"review","people":["David Brito","Visitacion","Visitación Zúñiga","Casimiro Zúñiga","María Rodríguez","Alfredo Brito","Enriqueta E. Tello","Jenaro Tello","Elisa Roldán","Enriqueta Tello"]},{"anchor":5,"kind":"review","people":["Julio Capito","Victoria Mera o Mora"]},{"anchor":12,"kind":"review","people":["Semira Tello","Camilo Tello","Felicia Moreno","Gregorio Tello","Bartolo Molina","Manuel Baquilema","Francisco Baquilema","Juan Capito","Jenaro Tello","Mariana Tello","Manuel Aguirre","Hilario Aguirre","Betsabé Brito","Gregorio Tello M.","Bartolomé Molina","Feliciano Roldán","Jenaro Logroño"]},{"anchor":13,"kind":"review","people":["Arturo Tello","Manuel Aguirre"]},{"anchor":7,"kind":"review","people":["Arturo Tello","José Tello","Mariana Brito","Rosa Aurora Alvear"]}],function peopleCount(profiles,groups){
+ const key=name=>name.trim().replace(/\s+/gu,' ').toLowerCase().normalize('NFC')
+  .replace(/[áéíóú]/gu,letter=>letter.normalize('NFD')[0])
+ const profileNames=Object.values(profiles)
+ const seen=new Set(profileNames.map(key))
+ let count=profileNames.length
+ for(const group of groups){
+  for(const name of group.people){
+   const normalized=key(name)
+   if(seen.has(normalized))continue
+   seen.add(normalized)
+   count++
+  }
+ }
+ return count
+})
 </script>
 </html>
