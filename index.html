@@ -73,6 +73,25 @@ header{height:57px}#bar{top:57px;height:50px}#view{inset:108px 0 55px}.brand{fon
 .tracing .lit.box{box-shadow:0 0 0 2px var(--tone)}
 .main small{font-size:11px;letter-spacing:.15px}
 @media(min-width:1230px){.brand span{display:inline}}
+
+/* Public trailer mobile touch controls; no data or script changes. */
+@media(max-width:620px){
+  body>header{height:96px;display:grid;grid-template-rows:34px 52px;justify-content:stretch;justify-items:center;align-items:center;padding:3px 6px;gap:0}
+  header>.brand.row{font-size:23px;line-height:1;justify-content:center}
+  header>.row:last-child{display:flex;justify-content:center;gap:6px;width:100%;min-width:0}
+  header>.row:last-child>button{min-width:44px;min-height:44px;padding:6px 9px;font-size:13px;justify-content:center;flex-shrink:0}
+  header #familyUpdates{min-width:76px;min-height:44px;padding:5px 8px}
+  header #familyUpdates time{font-size:11px}
+  #bar{top:96px;left:0;transform:none;width:100%;height:60px;padding:0 5px;justify-content:center}
+  #options{max-width:100%;gap:3px;padding:3px}
+  #options>button,#options>select,#zoom>button{min-width:44px;min-height:44px;padding:7px 8px;font-size:12px;text-align:center}
+  #options>select{max-width:128px}
+  #zoom>button.zoom{font-size:20px}
+  footer{height:94px;gap:5px;padding:5px 6px;justify-content:center}
+  #zoom{max-width:100%;gap:3px;padding:3px}
+  #view{top:156px;bottom:94px}
+  header button:focus-visible,#options>*:focus-visible,#zoom>*:focus-visible{outline:3px solid #315c4a;outline-offset:2px}
+}
 </style>
 <header><div class="brand row"><svg viewBox="0 0 48 48" fill="#315c4a"><path d="M23 45V27Q10 28 6 18q9 7 17 6V12h2v19q10-3 15-13-1 12-15 16v11z"/><path d="M23 15Q14 8 24 1q8 7-1 14M17 21Q6 22 4 9q13 1 13 12M29 20Q29 8 43 8q-2 12-14 12M17 35Q6 37 3 25q12 0 14 10M30 41q3-10 15-11-3 11-15 11"/></svg>Familia<span class="kicker" id="private"></span></div><div class="row"><button class="pill" id="find"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span></span><kbd>⌘ K</kbd></button><button class="pill" id="lang"></button><button class="pill" id="home">⌂</button></div></header>
 <section id="bar"><strong></strong><div class="tools" id="options"></div></section>
